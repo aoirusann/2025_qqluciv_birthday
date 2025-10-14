@@ -1,26 +1,24 @@
 extends Node
 
 enum Ability {
-	DOUBLE_JUMP,
-	DASH,
-	WALL_CLIMB,
-	FIREBALL
+	GoatBone,
 }
 
-var abilities: Dictionary = {
-	Ability.DOUBLE_JUMP: false,
-	Ability.DASH: false,
-	Ability.WALL_CLIMB: false,
-	Ability.FIREBALL: false,
+var abilities_status: Dictionary = {
+	Ability.GoatBone: false,
 }
 
-signal ability_granted(ability: Ability) # 信号的参数类型也用枚举
+var abilities_name: Dictionary = {
+	Ability.GoatBone: "羊头",
+}
+
+signal ability_granted(ability: Ability)
 
 func grant_ability(ability: Ability):
-	if abilities.has(ability) and not abilities[ability]:
-		abilities[ability] = true
+	if abilities_status.has(ability) and not abilities_status[ability]:
+		abilities_status[ability] = true
 		ability_granted.emit(ability)
-		print("获得了能力: ", Ability.keys()[ability]) # 打印出能力的名称字符串
+		print("获得了能力: ", abilities_name[ability])
 
 func has_ability(ability: Ability) -> bool:
-	return abilities.get(ability, false)
+	return abilities_status.get(ability, false)
