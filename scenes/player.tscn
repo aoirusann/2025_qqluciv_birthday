@@ -1,12 +1,23 @@
-[gd_scene load_steps=6 format=3 uid="uid://tu4pwoaeq4ma"]
+[gd_scene load_steps=9 format=3 uid="uid://tu4pwoaeq4ma"]
 
 [ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="1_f50pn"]
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/PlayerMovement.gd" id="1_ij6vw"]
 [ext_resource type="Script" uid="uid://wb5ym5wph2wq" path="res://script/PlayerCamera.gd" id="3_ghijl"]
 [ext_resource type="Script" uid="uid://bwiuf5o0qqs8x" path="res://script/PlayerAbilities.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://c3grm8owa61ch" path="res://script/SwitchableLight.gd" id="5_qu4a1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
 size = Vector2(14, 14)
+
+[sub_resource type="Gradient" id="Gradient_mdl7e"]
+offsets = PackedFloat32Array(0, 0.747826)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qu4a1"]
+gradient = SubResource("Gradient_mdl7e")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_ij6vw")
@@ -25,3 +36,8 @@ max_zoom = 6.0
 
 [node name="PlayerAbilities" type="Node" parent="."]
 script = ExtResource("4_dqkch")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(2.65, 2.65)
+texture = SubResource("GradientTexture2D_qu4a1")
+script = ExtResource("5_qu4a1")
