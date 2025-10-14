@@ -89,7 +89,10 @@
 	* [x] 增加一个基于Area2D的触发区域
 	* <video controls> <source src="./pic/20251013.2D走迷宫游戏demo.mp4" type="video/mp4"> </video>
 * [ ] 游戏机制的白盒
-	* [ ] 能力系统：玩家可以获取能力
+	* [x] 能力系统：玩家可以获取能力
+		* [x] `PlayerAbilities`
+		* [x] 全局获取当前`PlayerAbilities`的手段
+		* [x] 测试获取
 	* 羊头
 	* 小黄鸭与石头
 	* 碎语

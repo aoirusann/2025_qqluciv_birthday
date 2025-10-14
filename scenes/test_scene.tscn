@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="1_ia1lp"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="2_sasra"]
-[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/area_2d.tscn" id="3_sasra"]
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbility.tscn" id="3_sasra"]
 
 [node name="TestScene" type="Node2D"]
 
@@ -13,5 +13,5 @@ tile_set = ExtResource("1_ia1lp")
 [node name="Player" parent="." instance=ExtResource("2_sasra")]
 position = Vector2(66, 33)
 
-[node name="Area2D" parent="." instance=ExtResource("3_sasra")]
+[node name="AreaAbility" parent="." instance=ExtResource("3_sasra")]
 position = Vector2(386, 100)

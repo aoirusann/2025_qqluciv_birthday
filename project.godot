@@ -15,6 +15,10 @@ run/main_scene="uid://bao1emxkrcn0u"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
+[autoload]
+
+Global="*res://script/Global.gd"
+
 [input]
 
 ui_left={
