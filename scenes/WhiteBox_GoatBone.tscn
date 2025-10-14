@@ -39,4 +39,5 @@ position = Vector2(-112, 56)
 [node name="Player" parent="." instance=ExtResource("3_ehugq")]
 position = Vector2(66, 33)
 
+[connection signal="player_entered" from="AreaAbility_GoatBone" to="SwitchableWall" method="disable_layer" unbinds=1]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]

@@ -72,7 +72,7 @@
 * [x] 2D走迷宫游戏的原型
 	* TileMap, CharacterBody2D, Area2D
 	* [x] 制作一个tileset的collision和terrain
-	* [x] 用TilemaPlayer & terrain做一个地图
+	* [x] 用TileMapPlayer & terrain做一个地图
 		* 先只做用于阻挡玩家的墙壁层就行了
 	* [x] 制作一个可以用wasd控制的玩家
 		* [x] 组件：
@@ -93,11 +93,12 @@
 		* [x] `PlayerAbilities`
 		* [x] 全局获取当前`PlayerAbilities`的手段
 		* [x] 测试获取
-	* [ ] 实现羊头
+	* [x] 实现羊头
 		* [x] 战争迷雾
 		* [x] 可开关的墙壁
-		* [ ] 修正羊头区域没有被触发的bug
-	* [ ] 实现终点机制
+		* [x] 修正羊头区域没有被触发的bug
+	* [x] 实现终点机制
+	* ![](./pic/20251014.羊头与终点.gif)
 	* 小黄鸭与石头
 	* 碎语
 	* 黑白熊与言弹
