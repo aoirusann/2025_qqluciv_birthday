@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @export_group("Player Movement")
 @export_range(10.0, 1000.0, 10.0) var SPEED = 300.0
@@ -27,3 +28,7 @@ func _physics_process(_delta: float) -> void:
 func grant_ability(ability: PlayerAbilities.Ability):
 	if (player_abilities):
 		player_abilities.grant_ability(ability)
+
+## 检查该Player是否拥有某个能力
+func has_ability(ability: PlayerAbilities.Ability) -> bool:
+	return player_abilities.has_ability(ability)

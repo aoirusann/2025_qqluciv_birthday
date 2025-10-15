@@ -16,14 +16,6 @@ var abilities_name: Dictionary = {
 signal ability_granted(ability: Ability)
 signal ability_removed(ability: Ability)
 
-func _ready():
-	# 在场景加载完成后注册到Global
-	Global.register_player_abilities(self)
-
-func _exit_tree():
-	# 在节点退出场景树时注销
-	Global.unregister_player_abilities()
-
 func grant_ability(ability: Ability):
 	if abilities_status.has(ability) and not abilities_status[ability]:
 		abilities_status[ability] = true

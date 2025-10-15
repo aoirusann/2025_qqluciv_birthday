@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="2_66an3"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="3_ehugq"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="4_b4bin"]
-[ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/DarknessCanvas.gd" id="5_ovu2y"]
+[ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="5_ovu2y"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="6_3fy0c"]
 
 [node name="WhiteBox_GoatBone" type="Node2D"]
@@ -28,10 +28,11 @@ script = ExtResource("2_66an3")
 [node name="AreaAbility_GoatBone" parent="." instance=ExtResource("4_b4bin")]
 position = Vector2(312, 96)
 
-[node name="DarknessCanvas" type="CanvasModulate" parent="."]
+[node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
 visible = false
 color = Color(0, 0, 0, 1)
 script = ExtResource("5_ovu2y")
+player = NodePath("../Player")
 
 [node name="AreaGoal" parent="." instance=ExtResource("6_3fy0c")]
 position = Vector2(-112, 56)

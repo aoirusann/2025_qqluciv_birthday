@@ -1,13 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://05sl12phdw53"]
+[gd_scene load_steps=5 format=3 uid="uid://05sl12phdw53"]
 
 [ext_resource type="PackedScene" uid="uid://bao1emxkrcn0u" path="res://scenes/WhiteBox_GoatBone.tscn" id="1_echbf"]
 [ext_resource type="PackedScene" uid="uid://boyy54yff4bjs" path="res://scenes/LevelCompleteDialog.tscn" id="2_ibiss"]
+[ext_resource type="Script" uid="uid://6tcyjr7vxsjj" path="res://script/level_manager.gd" id="3_611at"]
 [ext_resource type="Script" uid="uid://0dyd6iq52fr6" path="res://script/level_complete_dialog.gd" id="3_c6dvc"]
 
 [node name="MainScene" type="Node2D"]
 
-[node name="WhiteBox_GoatBone" parent="." node_paths=PackedStringArray("level_complete_dialog") instance=ExtResource("1_echbf")]
-level_complete_dialog = NodePath("../LevelCompleteDialog")
-
 [node name="LevelCompleteDialog" parent="." instance=ExtResource("2_ibiss")]
 script = ExtResource("3_c6dvc")
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("3_611at")
+levels = Array[PackedScene]([ExtResource("1_echbf")])

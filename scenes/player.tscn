@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/player.gd" id="1_ij6vw"]
 [ext_resource type="Script" uid="uid://wb5ym5wph2wq" path="res://script/player_camera.gd" id="3_ghijl"]
 [ext_resource type="Script" uid="uid://bwiuf5o0qqs8x" path="res://script/player_abilities.gd" id="4_dqkch"]
-[ext_resource type="Script" uid="uid://c3grm8owa61ch" path="res://script/SwitchableLight.gd" id="5_qu4a1"]
+[ext_resource type="Script" uid="uid://c3grm8owa61ch" path="res://script/goatbone_light.gd" id="5_qu4a1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
 size = Vector2(14, 14)
@@ -37,7 +37,8 @@ max_zoom = 6.0
 [node name="PlayerAbilities" type="Node" parent="."]
 script = ExtResource("4_dqkch")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="GoatboneLight" type="PointLight2D" parent="." node_paths=PackedStringArray("player_abilities")]
 scale = Vector2(2.65, 2.65)
 texture = SubResource("GradientTexture2D_qu4a1")
 script = ExtResource("5_qu4a1")
+player_abilities = NodePath("../PlayerAbilities")
