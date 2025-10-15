@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export_group("Player Movement")
 @export_range(10.0, 1000.0, 10.0) var SPEED = 300.0
 
+@onready var player_abilities: PlayerAbilities = $PlayerAbilities
+
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -20,3 +22,8 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	move_and_slide()
+	
+## 为该Player拥有的PlayerAbilities赋予能力
+func grant_ability(ability: PlayerAbilities.Ability):
+	if (player_abilities):
+		player_abilities.grant_ability(ability)

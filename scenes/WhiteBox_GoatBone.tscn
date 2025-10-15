@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="1_7310a"]
 [ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="2_66an3"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="3_ehugq"]
-[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbility.tscn" id="4_b4bin"]
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="4_b4bin"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/DarknessCanvas.gd" id="5_ovu2y"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="6_3fy0c"]
 
@@ -39,5 +39,6 @@ position = Vector2(-112, 56)
 [node name="Player" parent="." instance=ExtResource("3_ehugq")]
 position = Vector2(66, 33)
 
-[connection signal="player_entered" from="AreaAbility_GoatBone" to="SwitchableWall" method="disable_layer" unbinds=1]
+[connection signal="ability_grant" from="AreaAbility_GoatBone" to="Player" method="grant_ability"]
+[connection signal="ability_grant" from="AreaAbility_GoatBone" to="SwitchableWall" method="disable_layer" unbinds=1]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
