@@ -1,6 +1,7 @@
 extends Node
 
 # Export variables
+@export var level_complete_dialog: LevelCompleteDialog = null
 @export var levels: Array[PackedScene] = []
 
 # Private backing fields
@@ -27,7 +28,12 @@ var _current_level_instance: Node = null
 		
 		# Load new level if index is valid
 		if _current_level_index >= 0 and _current_level_index < levels.size():
+			# Instantiate level
 			_current_level_instance = levels[_current_level_index].instantiate()
+			# Connect level completed signal to level complete dialog
+			if level_complete_dialog:
+				_current_level_instance.level_completed.connect(level_complete_dialog.show_dialog)
+			# Add level to scene
 			add_child(_current_level_instance)
 
 func _ready():

@@ -1,8 +1,8 @@
 extends Node2D
+class_name Level
 
-@export var level_complete_dialog: LevelCompleteDialog = null;
+signal level_completed()
 
 func on_level_completed():
 	print("Level completed")
-	if (level_complete_dialog):
-		level_complete_dialog.show_dialog()
+	level_completed.emit()
