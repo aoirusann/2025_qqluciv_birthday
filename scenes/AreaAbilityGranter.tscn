@@ -7,6 +7,7 @@
 size = Vector2(63, 63)
 
 [node name="AreaAbilityGranter" type="Area2D"]
+collision_mask = 7
 script = ExtResource("1_p7532")
 metadata/_custom_type_script = "uid://bk6up6p486i3"
 

@@ -1,12 +1,38 @@
 extends CharacterBody2D
 class_name Player
 
+# Ability enum and constants (from PlayerAbilities)
+enum Ability {
+	GoatBone,
+	Duck,
+	Bear,
+}
+
+const ABILITY_NAMES: Dictionary = {
+	Ability.GoatBone: "羊头",
+	Ability.Duck: "小黄鸭",
+	Ability.Bear: "黑白熊",
+}
+
 signal trigger_duck
+signal health_is_zero
+signal ability_granted(ability: Ability)
+signal ability_removed(ability: Ability)
 
 @export_group("Player Movement")
 @export_range(10.0, 1000.0, 10.0) var SPEED = 300.0
 
-@onready var player_abilities: PlayerAbilities = $PlayerAbilities
+# Health management
+@export_group("Player Health")
+@export_range(1, 20, 1) var MAX_HEALTH: int = 5
+var health: int = MAX_HEALTH
+
+# Ability management
+var abilities_status: Dictionary = {
+	Ability.GoatBone: false,
+	Ability.Duck: false,
+	Ability.Bear: false,
+}
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -30,14 +56,31 @@ func _input(event: InputEvent) -> void:
 	# 检测空格键按下
 	if event.is_action_pressed("ui_accept"):
 		# 如果玩家拥有小黄鸭能力，则触发小黄鸭能力
-		if has_ability(PlayerAbilities.Ability.Duck):
+		if has_ability(Ability.Duck):
 			trigger_duck.emit()
-	
-## 为该Player拥有的PlayerAbilities赋予能力
-func grant_ability(ability: PlayerAbilities.Ability):
-	if (player_abilities):
-		player_abilities.grant_ability(ability)
+
+## 赋予该Player一个能力
+func grant_ability(ability: Ability):
+	if abilities_status.has(ability) and not abilities_status[ability]:
+		abilities_status[ability] = true
+		ability_granted.emit(ability)
+		print("获得了能力: ", ABILITY_NAMES[ability])
+
+## 移除该Player的一个能力
+func remove_ability(ability: Ability):
+	if abilities_status.has(ability) and abilities_status[ability]:
+		abilities_status[ability] = false
+		ability_removed.emit(ability)
+		print("失去了能力: ", ABILITY_NAMES[ability])
 
 ## 检查该Player是否拥有某个能力
-func has_ability(ability: PlayerAbilities.Ability) -> bool:
-	return player_abilities.has_ability(ability)
+func has_ability(ability: Ability) -> bool:
+	return abilities_status.get(ability, false)
+
+## 扣除玩家生命值，当生命值归零时发送信号
+func decrease_health() -> void:
+	health -= 1
+	# 检查health是否归零
+	if health <= 0:
+		health = MAX_HEALTH
+		health_is_zero.emit()

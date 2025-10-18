@@ -1,6 +1,6 @@
 extends Node
 
-@export var abilities_to_grant: Array[PlayerAbilities.Ability] = []
+@export var abilities_to_grant: Array[Player.Ability] = []
 
 func on_player_ready() -> void:
 	var player: Player = get_node("../Player")
@@ -8,4 +8,4 @@ func on_player_ready() -> void:
 		return
 	for ability in abilities_to_grant:
 		player.grant_ability(ability)
-		print("赋予能力: %s" % PlayerAbilities.ABILITY_NAMES[ability])
+		print("赋予能力: %s" % Player.ABILITY_NAMES[ability])
