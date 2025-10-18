@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+signal trigger_duck
+
 @export_group("Player Movement")
 @export_range(10.0, 1000.0, 10.0) var SPEED = 300.0
 
@@ -23,6 +25,13 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	move_and_slide()
+
+func _input(event: InputEvent) -> void:
+	# 检测空格键按下
+	if event.is_action_pressed("ui_accept"):
+		# 如果玩家拥有小黄鸭能力，则触发小黄鸭能力
+		if has_ability(PlayerAbilities.Ability.Duck):
+			trigger_duck.emit()
 	
 ## 为该Player拥有的PlayerAbilities赋予能力
 func grant_ability(ability: PlayerAbilities.Ability):

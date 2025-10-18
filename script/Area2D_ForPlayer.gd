@@ -1,5 +1,5 @@
-extends Area2D
 class_name Area2D_ForPlayer
+extends Area2D
 
 signal player_entered(player: Node2D)
 
