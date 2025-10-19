@@ -80,7 +80,9 @@ func has_ability(ability: Ability) -> bool:
 ## 扣除玩家生命值，当生命值归零时发送信号
 func decrease_health() -> void:
 	health -= 1
+	print("玩家生命值: ", health)
 	# 检查health是否归零
 	if health <= 0:
 		health = MAX_HEALTH
 		health_is_zero.emit()
+		print("玩家生命值归零")

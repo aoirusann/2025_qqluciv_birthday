@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxhici2hlceix"]
+
+[ext_resource type="Script" uid="uid://d3tsdkhjnw4re" path="res://script/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1aey"]
+size = Vector2(64, 23)
+
+[node name="Bullet" type="Area2D"]
+collision_mask = 7
+script = ExtResource("1_mkf8s")
+text = "你好世界"
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -11.5
+offset_right = 22.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "你好世界"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_h1aey")
+
+[connection signal="ready" from="Label" to="." method="_on_label_resized"]
+[connection signal="resized" from="Label" to="." method="_on_label_resized"]

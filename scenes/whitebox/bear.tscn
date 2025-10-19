@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://bgrfpbrehj3sa"]
+[gd_scene load_steps=9 format=4 uid="uid://bgrfpbrehj3sa"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_7es0b"]
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="2_sbd2e"]
@@ -6,9 +6,10 @@
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="4_6bol1"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="5_hjqt7"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="6_o8ses"]
+[ext_resource type="PackedScene" uid="uid://dxhici2hlceix" path="res://scenes/bullet.tscn" id="8_7es0b"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="8_vhv1i"]
 
-[node name="Duck" type="Node2D"]
+[node name="Level" type="Node2D"]
 script = ExtResource("1_7es0b")
 metadata/_custom_type_script = "uid://cci1pq6xqtqdh"
 
@@ -23,7 +24,6 @@ tile_set = ExtResource("2_sbd2e")
 
 [node name="AreaAbility_Bear" parent="." instance=ExtResource("3_ng4eh")]
 position = Vector2(312, 96)
-collision_mask = 7
 ability_to_grant = 2
 
 [node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
@@ -34,7 +34,6 @@ player = NodePath("../Player")
 
 [node name="AreaGoal" parent="." instance=ExtResource("5_hjqt7")]
 position = Vector2(-112, 56)
-collision_mask = 7
 
 [node name="Player" parent="." instance=ExtResource("6_o8ses")]
 position = Vector2(66, 33)
@@ -42,6 +41,9 @@ position = Vector2(66, 33)
 [node name="PlayerInitializer" type="Node" parent="."]
 script = ExtResource("8_vhv1i")
 abilities_to_grant = Array[int]([0, 1])
+
+[node name="Bullet" parent="." instance=ExtResource("8_7es0b")]
+position = Vector2(-22, 63)
 
 [connection signal="ability_grant" from="AreaAbility_Bear" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
