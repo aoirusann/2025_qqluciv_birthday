@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bgrfpbrehj3sa"]
+[gd_scene load_steps=12 format=4 uid="uid://bgrfpbrehj3sa"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_7es0b"]
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="2_sbd2e"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/timer_bullet_emitter.tscn" id="8_7es0b"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="8_vhv1i"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="9_ng4eh"]
-[ext_resource type="Resource" uid="uid://cjdur16nykplj" path="res://resources/bullet/gendan1.tres" id="10_6bol1"]
 [ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="10_hjqt7"]
 [ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="11_o8ses"]
 
@@ -50,11 +49,6 @@ abilities_to_grant = Array[int]([0, 1])
 position = Vector2(288, 166)
 rotation = -3.12766
 bullet_data_array = Array[ExtResource("9_ng4eh")]([ExtResource("10_hjqt7"), ExtResource("11_o8ses")])
-
-[node name="TimerBulletEmitter2" parent="." instance=ExtResource("8_7es0b")]
-position = Vector2(-107, 162)
-rotation = 0.0519807
-bullet_data_array = Array[ExtResource("9_ng4eh")]([ExtResource("10_6bol1")])
 
 [connection signal="ability_grant" from="AreaAbility_Bear" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]

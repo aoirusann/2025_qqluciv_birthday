@@ -52,8 +52,9 @@ func emit_bullet() -> void:
 	bullet.global_position = global_position
 	bullet.global_rotation = global_rotation
 	
-	# Add bullet to the parent
-	get_parent().add_child(bullet)
+	# Add bullet to the root
+	# Note: to avoid transform problem, must set as the root's child
+	get_tree().root.add_child(bullet)
 	
 	# Move to next bullet data (loop)
 	current_index = (current_index + 1) % bullet_data_array.size()
