@@ -1,8 +1,10 @@
 @tool
-extends Area2D
+extends CharacterBody2D
 
 @onready var label: Label = $Label
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+
+@export var speed: float = 200.0
 
 @export var text: String:
 	get:
@@ -18,10 +20,13 @@ extends Area2D
 func change_text(in_text: String) -> void:
 	label.text = in_text
 
+## Change the speed of the bullet
+func change_speed(in_speed: float) -> void:
+	speed = in_speed
+
 func _ready() -> void:
 	# Since label may resized before bullet is ready, we need to call _on_label_resized here to update the collision shape
 	_on_label_resized()
-	body_entered.connect(_on_body_entered)
 
 ## When the label is resized, update the collision shape to match the label size
 func _on_label_resized() -> void:
@@ -43,10 +48,16 @@ func _on_label_resized() -> void:
 	var rect_shape = collision_shape.shape as RectangleShape2D
 	rect_shape.extents = label_size / 2
 
-## When a body enters the bullet, check if it's the Player and damage them, then destroy the bullet
-func _on_body_entered(body: Node2D) -> void:
+func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if body is Player:
-		body.decrease_health()
-	queue_free()
+	
+	# Move the bullet along its local right direction
+	var collision = move_and_collide(transform.x * speed * delta)
+	
+	# If there's a collision, check if it's the Player and destroy the bullet
+	if collision:
+		var collider = collision.get_collider()
+		if collider is Player:
+			collider.decrease_health()
+		queue_free()

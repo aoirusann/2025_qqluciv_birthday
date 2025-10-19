@@ -44,6 +44,7 @@ abilities_to_grant = Array[int]([0, 1])
 
 [node name="Bullet" parent="." instance=ExtResource("8_7es0b")]
 position = Vector2(-22, 63)
+speed = null
 
 [connection signal="ability_grant" from="AreaAbility_Bear" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
