@@ -65,6 +65,9 @@ func update_by_resource() -> void:
 	if label_size == Vector2.ZERO:
 		return
 	
+	# Set pivot offset to center of label for proper rotation
+	label.pivot_offset = label_size / 2
+	
 	# Get or create RectangleShape2D
 	if not collision_shape.shape or not collision_shape.shape is RectangleShape2D:
 		collision_shape.shape = RectangleShape2D.new()
