@@ -9,3 +9,6 @@
 script = ExtResource("1_sv21o")
 bullet_data_array = Array[ExtResource("2_s5lll")]([ExtResource("3_x01fb"), ExtResource("4_x01fb")])
 emit_interval = 3.0
+arrow_length = 15.0
+arrow_width = 1.0
+arrow_head_size = 5.0
