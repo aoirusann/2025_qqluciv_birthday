@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BulletData" load_steps=2 format=3 uid="uid://fn8wf7bl8gsy"]
+
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="1_spkq5"]
+
+[resource]
+script = ExtResource("1_spkq5")
+speed = 200.0
+text = "gossip2"
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"

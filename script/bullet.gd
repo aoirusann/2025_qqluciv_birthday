@@ -1,59 +1,67 @@
-@tool
 extends CharacterBody2D
+class_name Bullet
 
-@onready var label: Label = $Label
-@onready var collision_shape: CollisionShape2D = $CollisionShape2D
-
-@export var speed: float = 200.0
-
-@export var text: String:
+var _bullet_data: BulletData = null
+@export var bullet_data: BulletData:
 	get:
-		if label:
-			return label.text
-		else:
-			return ""
+		return _bullet_data
 	set(value):
-		if label:
-			label.text = value
+		_bullet_data = value
+		update_by_resource()
 
-## Change the text of the bullet
-func change_text(in_text: String) -> void:
-	label.text = in_text
+## Maximum lifetime of the bullet in seconds
+@export var max_lifetime: float = 5.0
 
-## Change the speed of the bullet
-func change_speed(in_speed: float) -> void:
-	speed = in_speed
+## Current lifetime of the bullet
+var _current_lifetime: float = 0.0
 
-func _ready() -> void:
-	# Since label may resized before bullet is ready, we need to call _on_label_resized here to update the collision shape
-	_on_label_resized()
+## Update the bullet with the bullet data
+func set_bullet_data(in_bullet_data: BulletData) -> void:
+	bullet_data = in_bullet_data.duplicate()
 
-## When the label is resized, update the collision shape to match the label size
-func _on_label_resized() -> void:
+## Update the collision shape to match the label size
+func update_by_resource() -> void:
+	# Check whether the bullet data is valid
+	if not bullet_data:
+		return
+	
+	# Check child's validation
+	var label: Label = $Label
+	var collision_shape: CollisionShape2D = $CollisionShape2D
 	if not label:
 		return
-	var label_size: Vector2 = label.size
+	if not collision_shape:
+		return
+
+	# Update the label text
+	label.text = bullet_data.text
 	
-	# 如果Label还没有layout，返回
+	# If Label hasn't been laid out yet, return
+	var label_size: Vector2 = label.size
 	if label_size == Vector2.ZERO:
 		return
 	
-	# 获取或创建RectangleShape2D
-	if not collision_shape:
-		return
+	# Get or create RectangleShape2D
 	if not collision_shape.shape or not collision_shape.shape is RectangleShape2D:
 		collision_shape.shape = RectangleShape2D.new()
 	
-	# 更新collision shape的extents（extents是从中心到边界的距离）
+	# Update collision shape's extents (extents is the distance from the center to the boundary)
 	var rect_shape = collision_shape.shape as RectangleShape2D
 	rect_shape.extents = label_size / 2
 
 func _physics_process(delta: float) -> void:
-	if Engine.is_editor_hint():
+	# Update lifetime and check if bullet should be destroyed
+	_current_lifetime += delta
+	if _current_lifetime >= max_lifetime:
+		queue_free()
+		return
+
+	# Check whether the bullet data is valid
+	if not bullet_data:
 		return
 	
 	# Move the bullet along its local right direction
-	var collision = move_and_collide(transform.x * speed * delta)
+	var collision = move_and_collide(transform.x * bullet_data.speed * delta)
 	
 	# If there's a collision, check if it's the Player and destroy the bullet
 	if collision:

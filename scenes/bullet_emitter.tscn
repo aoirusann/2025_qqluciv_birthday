@@ -1,0 +1,11 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnhwcfjur17jj"]
+
+[ext_resource type="Script" uid="uid://6q8nnw3rta2k" path="res://script/bullet_emitter.gd" id="1_sv21o"]
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="2_s5lll"]
+[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="3_x01fb"]
+[ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="4_x01fb"]
+
+[node name="BulletEmitter" type="Node2D"]
+script = ExtResource("1_sv21o")
+bullet_data_array = Array[ExtResource("2_s5lll")]([ExtResource("3_x01fb"), ExtResource("4_x01fb")])
+emit_interval = 3.0
