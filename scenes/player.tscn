@@ -56,8 +56,9 @@ script = ExtResource("6_70d11")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DuckArea"]
 shape = SubResource("CircleShape2D_qu4a1")
 
-[node name="LeftClickBulletEmitter" type="Node2D" parent="."]
+[node name="LeftClickBulletEmitter" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("6_khinc")
+player = NodePath("..")
 bullet_data_array = Array[ExtResource("7_bruh7")]([ExtResource("8_6eyey")])
 
 [connection signal="trigger_duck" from="." to="DuckArea" method="do_impulse_on_stone"]

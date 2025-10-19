@@ -24,7 +24,7 @@ signal ability_removed(ability: Ability)
 
 # Health management
 @export_group("Player Health")
-@export_range(1, 20, 1) var MAX_HEALTH: int = 5
+@export_range(1, 20, 1) var MAX_HEALTH: int = 1
 var health: int = MAX_HEALTH
 
 # Ability management
@@ -33,6 +33,9 @@ var abilities_status: Dictionary = {
 	Ability.Duck: false,
 	Ability.Bear: false,
 }
+
+# Data need memo
+@onready var initial_position: Vector2 = global_position
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -83,6 +86,8 @@ func decrease_health() -> void:
 	print("玩家生命值: ", health)
 	# 检查health是否归零
 	if health <= 0:
-		health = MAX_HEALTH
-		health_is_zero.emit()
-		print("玩家生命值归零")
+		# 已归零，触发死亡
+		health = MAX_HEALTH # recover health
+		global_position = initial_position # recover position
+		health_is_zero.emit() # send signal
+		print("玩家生命值归零") # debug info

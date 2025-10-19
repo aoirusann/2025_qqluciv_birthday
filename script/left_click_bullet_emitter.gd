@@ -2,9 +2,17 @@
 extends BulletEmitter
 class_name LeftClickBulletEmitter
 
+@export var player: Player = null
+
 func _input(event: InputEvent) -> void:
 	# Do not work in editor
 	if Engine.is_editor_hint():
+		return
+
+	# Check if the player is valid and has the ability of Bear
+	if not player:
+		return
+	if not player.has_ability(Player.Ability.Bear):
 		return
 	
 	# Check if the event is a left mouse button click
