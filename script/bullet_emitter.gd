@@ -3,7 +3,6 @@ extends Node2D
 class_name BulletEmitter
 
 @export var bullet_data_array: Array[BulletData] = []
-@export var emit_interval: float = 1.0  ## Time between bullet emissions in seconds
 @export var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
 
 @export_group("Editor Visualization")
@@ -13,17 +12,6 @@ class_name BulletEmitter
 @export var arrow_head_size: float = 15.0
 
 var current_index: int = 0
-var timer: Timer
-
-func _ready() -> void:
-	# Only create timer in game mode, not in editor
-	if not Engine.is_editor_hint():
-		# Create and configure the timer
-		timer = Timer.new()
-		timer.wait_time = emit_interval
-		timer.timeout.connect(_on_timer_timeout)
-		add_child(timer)
-		timer.start()
 
 func _process(_delta: float) -> void:
 	# Keep redrawing in editor to reflect property changes
@@ -43,7 +31,9 @@ func _draw() -> void:
 	draw_line(arrow_tip, arrow_tip + Vector2(-arrow_head_size, -arrow_head_size * 0.6), arrow_color, arrow_width)
 	draw_line(arrow_tip, arrow_tip + Vector2(-arrow_head_size, arrow_head_size * 0.6), arrow_color, arrow_width)
 
-func _on_timer_timeout() -> void:
+## Emit a bullet from this emitter
+## Call this method externally to trigger bullet emission
+func emit_bullet() -> void:
 	if bullet_data_array.is_empty():
 		return
 

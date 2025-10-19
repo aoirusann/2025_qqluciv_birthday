@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnhwcfjur17jj"]
+
+[ext_resource type="Script" uid="uid://ddtmkbhd1pfia" path="res://script/timer_bullet_emitter.gd" id="1_tdd1v"]
+
+[node name="TimerBulletEmitter" type="Node2D"]
+script = ExtResource("1_tdd1v")
+metadata/_custom_type_script = "uid://6q8nnw3rta2k"
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="emit_bullet"]
