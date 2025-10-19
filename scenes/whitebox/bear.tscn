@@ -43,7 +43,13 @@ script = ExtResource("8_vhv1i")
 abilities_to_grant = Array[int]([0, 1])
 
 [node name="BulletEmitter" parent="." instance=ExtResource("8_7es0b")]
-position = Vector2(-123, 172)
+position = Vector2(288, 166)
+rotation = -3.12766
+
+[node name="BulletEmitter2" parent="." instance=ExtResource("8_7es0b")]
+position = Vector2(2.34128, -3.99738)
+rotation = -0.635119
+scale = Vector2(1, 1)
 
 [connection signal="ability_grant" from="AreaAbility_Bear" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]

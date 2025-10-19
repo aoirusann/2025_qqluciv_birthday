@@ -32,8 +32,8 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	# Only draw arrow in editor
-	# if not Engine.is_editor_hint():
-		# return
+	if not Engine.is_editor_hint():
+		return
 	
 	# Draw main arrow line (pointing right)
 	draw_line(Vector2(-arrow_length/2, 0), Vector2(arrow_length/2, 0), arrow_color, arrow_width)

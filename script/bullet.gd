@@ -15,6 +15,30 @@ var _bullet_data: BulletData = null
 ## Current lifetime of the bullet
 var _current_lifetime: float = 0.0
 
+## Adjust the label rotation to keep text upright
+func adjust_label_rotation() -> void:
+	var label: Label = $Label
+	if not label:
+		return
+	
+	# Get the bullet's global rotation and normalize to [-PI, PI]
+	var angle = fmod(global_rotation, 2 * PI)
+	if angle > PI:
+		angle -= 2 * PI
+	elif angle < -PI:
+		angle += 2 * PI
+	
+	# Check if text would be upside down (between 90° and 270°, i.e., PI/2 and 3*PI/2)
+	# We need to flip the text if the angle is in the range (PI/2, 3*PI/2)
+	# Or equivalently: angle > PI/2 or angle < -PI/2
+	if angle > PI / 2 or angle < -PI / 2:
+		label.rotation = PI
+	else:
+		label.rotation = 0
+
+func _ready() -> void:
+	adjust_label_rotation()
+
 ## Update the bullet with the bullet data
 func set_bullet_data(in_bullet_data: BulletData) -> void:
 	bullet_data = in_bullet_data.duplicate()
