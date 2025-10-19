@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_qnc0n")
+bullet_type = 0
 speed = 200.0
 text = "gossip1"
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"

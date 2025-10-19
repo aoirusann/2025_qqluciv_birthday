@@ -75,6 +75,25 @@ func update_by_resource() -> void:
 	# Update collision shape's extents (extents is the distance from the center to the boundary)
 	var rect_shape = collision_shape.shape as RectangleShape2D
 	rect_shape.extents = label_size / 2
+	
+	# Clear all collision layers and masks
+	collision_layer = 0
+	collision_mask = 0
+	
+	# Set collision properties based on bullet type
+	match bullet_data.bullet_type:
+		BulletData.BulletType.GOSSIP:
+			# GOSSIP: layer (gossip), mask (wall, stone, player, gendan)
+			set_collision_layer_value(4, true)
+			set_collision_mask_value(1, true)
+			set_collision_mask_value(2, true)
+			set_collision_mask_value(3, true)
+			set_collision_mask_value(5, true)
+		BulletData.BulletType.GENDAN:
+			# GENDAN: layer (gendan), mask (wall, stone)
+			set_collision_layer_value(5, true)
+			set_collision_mask_value(1, true)
+			set_collision_mask_value(2, true)
 
 func _physics_process(delta: float) -> void:
 	# Update lifetime and check if bullet should be destroyed

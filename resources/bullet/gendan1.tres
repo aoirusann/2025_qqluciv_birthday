@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BulletData" load_steps=2 format=3 uid="uid://cjdur16nykplj"]
+
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="1_rq5rt"]
+
+[resource]
+script = ExtResource("1_rq5rt")
+bullet_type = 1
+speed = 200.0
+text = "gendan1"
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
