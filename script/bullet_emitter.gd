@@ -54,7 +54,7 @@ func emit_bullet() -> void:
 	
 	# Add bullet to the root
 	# Note: to avoid transform problem, must set as the root's child
-	get_tree().root.add_child(bullet)
+	get_tree().root.add_child.call_deferred(bullet)
 	
 	# Move to next bullet data (loop)
 	current_index = (current_index + 1) % bullet_data_array.size()

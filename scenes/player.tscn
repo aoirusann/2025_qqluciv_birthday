@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://tu4pwoaeq4ma"]
+[gd_scene load_steps=14 format=3 uid="uid://tu4pwoaeq4ma"]
 
 [ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="1_f50pn"]
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/player.gd" id="1_ij6vw"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bjp13exg31jpq" path="res://script/left_click_bullet_emitter.gd" id="6_khinc"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="7_bruh7"]
 [ext_resource type="Resource" uid="uid://cjdur16nykplj" path="res://resources/bullet/gendan1.tres" id="8_6eyey"]
+[ext_resource type="PackedScene" uid="uid://dg61q67geywor" path="res://scenes/aghost.tscn" id="9_bruh7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij6vw"]
 size = Vector2(14, 14)
@@ -60,5 +61,9 @@ shape = SubResource("CircleShape2D_qu4a1")
 script = ExtResource("6_khinc")
 player = NodePath("..")
 bullet_data_array = Array[ExtResource("7_bruh7")]([ExtResource("8_6eyey")])
+
+[node name="Aghost" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_bruh7")]
+position = Vector2(-22, -22)
+player = NodePath("..")
 
 [connection signal="trigger_duck" from="." to="DuckArea" method="do_impulse_on_stone"]

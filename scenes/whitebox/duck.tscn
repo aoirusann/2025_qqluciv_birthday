@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=4 uid="uid://btcvsbajmwbk4"]
 
-[ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="1_ko67y"]
+[ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="1_ko67y"]
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_opgrj"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="3_nbqh1"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="4_telmu"]

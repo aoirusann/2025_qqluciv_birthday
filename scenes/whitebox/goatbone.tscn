@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=4 uid="uid://bao1emxkrcn0u"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_66an3"]
-[ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://assets/kenney_minimap-pack.tres" id="1_7310a"]
+[ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="1_7310a"]
 [ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="2_66an3"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="3_ehugq"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="4_b4bin"]

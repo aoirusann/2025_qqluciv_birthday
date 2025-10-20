@@ -6,12 +6,14 @@ enum Ability {
 	GoatBone,
 	Duck,
 	Bear,
+	Aghost,
 }
 
 const ABILITY_NAMES: Dictionary = {
 	Ability.GoatBone: "羊头",
 	Ability.Duck: "小黄鸭",
 	Ability.Bear: "黑白熊",
+	Ability.Aghost: "一狗",
 }
 
 signal trigger_duck
@@ -32,6 +34,7 @@ var abilities_status: Dictionary = {
 	Ability.GoatBone: false,
 	Ability.Duck: false,
 	Ability.Bear: false,
+	Ability.Aghost: false,
 }
 
 # Data need memo
@@ -82,8 +85,15 @@ func has_ability(ability: Ability) -> bool:
 
 ## 扣除玩家生命值，当生命值归零时发送信号
 func decrease_health() -> void:
+	# Try to decrease aghost's health instead
+	var aghost: Aghost = $Aghost
+	if aghost:
+		if aghost.decrease_health():
+			# Succeed, just return
+			return
+	# Otherwise, decrease player's health
 	health -= 1
-	print("玩家生命值: ", health)
+	print("玩家生命值降低1: ", health)
 	# 检查health是否归零
 	if health <= 0:
 		# 已归零，触发死亡

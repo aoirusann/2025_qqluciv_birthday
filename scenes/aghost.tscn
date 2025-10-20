@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg61q67geywor"]
+
+[ext_resource type="Script" uid="uid://vio83k4e2yhi" path="res://script/aghost.gd" id="1_nhqdw"]
+[ext_resource type="SpriteFrames" uid="uid://bcda8pxgrtuns" path="res://resources/aghost_sprite_frames.tres" id="2_47yi8"]
+
+[node name="Aghost" type="Node2D"]
+script = ExtResource("1_nhqdw")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-8, 0, 0, -9, 9, 0, 0, 11)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.105469, 0.101563)
+sprite_frames = ExtResource("2_47yi8")
+animation = &"alive"
