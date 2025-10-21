@@ -7,6 +7,7 @@ enum Ability {
 	Duck,
 	Bear,
 	Aghost,
+	Qiang,
 }
 
 const ABILITY_NAMES: Dictionary = {
@@ -14,6 +15,7 @@ const ABILITY_NAMES: Dictionary = {
 	Ability.Duck: "小黄鸭",
 	Ability.Bear: "黑白熊",
 	Ability.Aghost: "一狗",
+	Ability.Qiang: "锵锵",
 }
 
 signal trigger_duck
@@ -29,16 +31,24 @@ signal ability_removed(ability: Ability)
 @export_range(1, 20, 1) var MAX_HEALTH: int = 1
 var health: int = MAX_HEALTH
 
+# Qiang ability
+@export_group("Qiang Ability")
+@export_range(0.1, 1.0, 0.05) var qiang_scale_factor: float = 0.3
+var qiang_x_active: bool = false
+var qiang_y_active: bool = false
+
 # Ability management
 var abilities_status: Dictionary = {
 	Ability.GoatBone: false,
 	Ability.Duck: false,
 	Ability.Bear: false,
 	Ability.Aghost: false,
+	Ability.Qiang: false,
 }
 
 # Data need memo
 @onready var initial_position: Vector2 = global_position
+@onready var initial_scale: Vector2 = scale
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -46,15 +56,19 @@ func _physics_process(_delta: float) -> void:
 	var direction_x := Input.get_axis("ui_left", "ui_right")
 	var direction_y := Input.get_axis("ui_up", "ui_down")
 	
+	# Qiang ability: 根据缩放状态调整移动速度
+	var speed_x: float = SPEED * (qiang_scale_factor if qiang_x_active else 1.0)
+	var speed_y: float = SPEED * (qiang_scale_factor if qiang_y_active else 1.0)
+	
 	if direction_x:
-		velocity.x = direction_x * SPEED
+		velocity.x = direction_x * speed_x
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed_x)
 	
 	if direction_y:
-		velocity.y = direction_y * SPEED
+		velocity.y = direction_y * speed_y
 	else:
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		velocity.y = move_toward(velocity.y, 0, speed_y)
 
 	move_and_slide()
 
@@ -64,6 +78,30 @@ func _input(event: InputEvent) -> void:
 		# 如果玩家拥有小黄鸭能力，则触发小黄鸭能力
 		if has_ability(Ability.Duck):
 			trigger_duck.emit()
+	
+	# Qiang ability: 按住Shift沿x轴缩小，按住Alt沿y轴缩小
+	if has_ability(Ability.Qiang) and event is InputEventKey:
+		# Shift键控制x轴缩放
+		if event.keycode == KEY_SHIFT:
+			if event.pressed and not qiang_x_active:
+				qiang_x_active = true
+				scale.x = initial_scale.x * qiang_scale_factor
+				print("Qiang能力: x轴缩小, 当前scale: ", scale)
+			elif not event.pressed and qiang_x_active:
+				qiang_x_active = false
+				scale.x = initial_scale.x
+				print("Qiang能力: x轴恢复, 当前scale: ", scale)
+		
+		# Alt键控制y轴缩放
+		elif event.keycode == KEY_ALT:
+			if event.pressed and not qiang_y_active:
+				qiang_y_active = true
+				scale.y = initial_scale.y * qiang_scale_factor
+				print("Qiang能力: y轴缩小, 当前scale: ", scale)
+			elif not event.pressed and qiang_y_active:
+				qiang_y_active = false
+				scale.y = initial_scale.y
+				print("Qiang能力: y轴恢复, 当前scale: ", scale)
 
 ## 赋予该Player一个能力
 func grant_ability(ability: Ability):
