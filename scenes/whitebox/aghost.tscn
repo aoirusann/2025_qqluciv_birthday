@@ -59,6 +59,5 @@ emit_interval = 0.35
 emit_offset = 0.0
 bullet_data_array = Array[ExtResource("9_q7x8d")]([ExtResource("11_24dbp"), ExtResource("10_j6st7")])
 
-[connection signal="ability_grant" from="AreaAbility_Aghost" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
 [connection signal="ready" from="Player" to="PlayerInitializer" method="on_player_ready"]

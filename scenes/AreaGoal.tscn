@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://8gpfr7r1fdqe"]
 
-[ext_resource type="Script" uid="uid://bk6up6p486i3" path="res://script/Area2D_ForPlayer.gd" id="1_t7ht3"]
+[ext_resource type="Script" uid="uid://crwnicci8x7o5" path="res://script/area2d_for_player.gd" id="1_t7ht3"]
 [ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="2_y5swf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gaagu"]

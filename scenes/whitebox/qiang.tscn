@@ -24,6 +24,7 @@ tile_set = ExtResource("2_vr4ss")
 
 [node name="AreaAbility_Aghost" parent="." instance=ExtResource("3_4vau0")]
 position = Vector2(-109, 155)
+collision_layer = 7
 ability_to_grant = 4
 
 [node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
@@ -37,13 +38,12 @@ position = Vector2(-34, -69)
 
 [node name="Player" parent="." instance=ExtResource("6_d3sb6")]
 position = Vector2(-31, 91)
+collision_layer = 7
+collision_mask = 7
 
 [node name="PlayerInitializer" type="Node" parent="."]
 script = ExtResource("7_j7bd5")
 abilities_to_grant = Array[int]([0, 1, 2, 3])
 
-[node name="Bullets" type="Node2D" parent="."]
-
-[connection signal="ability_grant" from="AreaAbility_Aghost" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
 [connection signal="ready" from="Player" to="PlayerInitializer" method="on_player_ready"]

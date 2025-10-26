@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=4 uid="uid://btcvsbajmwbk4"]
+[gd_scene load_steps=10 format=4 uid="uid://btcvsbajmwbk4"]
 
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="1_ko67y"]
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_opgrj"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="3_nbqh1"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="4_telmu"]
+[ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="4_wdbc4"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="5_wdbc4"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="6_3rw27"]
 [ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="7_opgrj"]
@@ -24,8 +25,8 @@ tile_set = ExtResource("1_ko67y")
 
 [node name="AreaAbility_Duck" parent="." instance=ExtResource("3_nbqh1")]
 position = Vector2(312, 96)
-collision_mask = 7
 ability_to_grant = 1
+texture = ExtResource("4_wdbc4")
 
 [node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
 visible = false
@@ -35,7 +36,6 @@ player = NodePath("../Player")
 
 [node name="AreaGoal" parent="." instance=ExtResource("5_wdbc4")]
 position = Vector2(-112, 56)
-collision_mask = 7
 
 [node name="Player" parent="." instance=ExtResource("6_3rw27")]
 position = Vector2(66, 33)
@@ -52,6 +52,5 @@ position = Vector2(48, 56)
 script = ExtResource("8_nbqh1")
 abilities_to_grant = Array[int]([0])
 
-[connection signal="ability_grant" from="AreaAbility_Duck" to="Player" method="grant_ability"]
 [connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
 [connection signal="ready" from="Player" to="PlayerInitializer" method="on_player_ready"]
