@@ -24,22 +24,18 @@ tile_set = ExtResource("2_vr4ss")
 
 [node name="AreaAbility_Aghost" parent="." instance=ExtResource("3_4vau0")]
 position = Vector2(-109, 155)
-collision_layer = 7
 ability_to_grant = 4
 
-[node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
+[node name="GoatboneDarkness" type="CanvasModulate" parent="."]
 visible = false
 color = Color(0, 0, 0, 1)
 script = ExtResource("4_2eikn")
-player = NodePath("../Player")
 
 [node name="AreaGoal" parent="." instance=ExtResource("5_cyw3x")]
 position = Vector2(-34, -69)
 
 [node name="Player" parent="." instance=ExtResource("6_d3sb6")]
 position = Vector2(-31, 91)
-collision_layer = 7
-collision_mask = 7
 
 [node name="PlayerInitializer" type="Node" parent="."]
 script = ExtResource("7_j7bd5")

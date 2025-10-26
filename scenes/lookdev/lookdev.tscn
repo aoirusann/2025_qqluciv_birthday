@@ -1,12 +1,22 @@
-[gd_scene load_steps=6 format=4 uid="uid://objwtc8h4pwv"]
+[gd_scene load_steps=14 format=4 uid="uid://objwtc8h4pwv"]
 
+[ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_asxup"]
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="1_tis52"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="2_x1hxh"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="3_6d1lm"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="4_p0l4k"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="5_6xcun"]
+[ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="6_gxkrc"]
+[ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="8_6d1lm"]
+[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/timer_bullet_emitter.tscn" id="9_ounev"]
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="10_asxup"]
+[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="11_vte4v"]
+[ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="12_ounev"]
+[ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="12_xf7ps"]
 
 [node name="Lookdev" type="Node2D"]
+script = ExtResource("1_asxup")
+metadata/_custom_type_script = "uid://cci1pq6xqtqdh"
 
 [node name="Background" type="Polygon2D" parent="."]
 position = Vector2(-56, -88)
@@ -21,6 +31,22 @@ tile_set = ExtResource("1_tis52")
 [node name="AreaAbility_GoatBone" parent="." instance=ExtResource("2_x1hxh")]
 position = Vector2(288, -224)
 
+[node name="AreaAbility_Duck" parent="." instance=ExtResource("2_x1hxh")]
+position = Vector2(288, -96)
+ability_to_grant = 1
+
+[node name="AreaAbility_Bear" parent="." instance=ExtResource("2_x1hxh")]
+position = Vector2(288, 32)
+ability_to_grant = 2
+
+[node name="AreaAbility_Aghost" parent="." instance=ExtResource("2_x1hxh")]
+position = Vector2(288, 160)
+ability_to_grant = 3
+
+[node name="AreaAbility_Qiang" parent="." instance=ExtResource("2_x1hxh")]
+position = Vector2(288, 288)
+ability_to_grant = 4
+
 [node name="GoatboneDarkness" type="CanvasModulate" parent="."]
 visible = false
 color = Color(0, 0, 0, 1)
@@ -31,3 +57,32 @@ position = Vector2(-128, 64)
 
 [node name="Player" parent="." instance=ExtResource("5_6xcun")]
 position = Vector2(21, 76)
+
+[node name="PlayerInitializer" type="Node" parent="."]
+script = ExtResource("6_gxkrc")
+abilities_to_grant = Array[int]([0, 1, 2, 3])
+
+[node name="Stones" type="Node2D" parent="."]
+position = Vector2(440, -96)
+metadata/_edit_group_ = true
+
+[node name="Stone" parent="Stones" instance=ExtResource("8_6d1lm")]
+position = Vector2(0, -8)
+
+[node name="Stone2" parent="Stones" instance=ExtResource("8_6d1lm")]
+position = Vector2(0, 8)
+
+[node name="TimerBulletEmitter" parent="." instance=ExtResource("9_ounev")]
+position = Vector2(384, -32)
+rotation = 1.57079
+emit_interval = 0.42
+emit_offset = 0.15
+bullet_data_array = Array[ExtResource("10_asxup")]([ExtResource("11_vte4v"), ExtResource("12_xf7ps")])
+
+[node name="SwitchableWall" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAA2AOD/AAAAAAEAAQA2AOH/AAACAAEAAAA2AOL/AAAAAAEAAAA2AOP/AAAAAAEAAAA2AOT/AAAAAAEAAAA2AOX/AAACAAEAAAA2AOb/AAAAAAEAAAA2AOf/AAAAAAEAAgA=")
+tile_set = ExtResource("1_tis52")
+script = ExtResource("12_ounev")
+
+[connection signal="player_entered" from="AreaAbility_GoatBone" to="SwitchableWall" method="disable_layer" unbinds=1]
+[connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]

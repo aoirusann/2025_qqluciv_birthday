@@ -29,11 +29,10 @@ script = ExtResource("2_66an3")
 [node name="AreaAbility_GoatBone" parent="." instance=ExtResource("4_b4bin")]
 position = Vector2(312, 96)
 
-[node name="GoatboneDarkness" type="CanvasModulate" parent="." node_paths=PackedStringArray("player")]
+[node name="GoatboneDarkness" type="CanvasModulate" parent="."]
 visible = false
 color = Color(0, 0, 0, 1)
 script = ExtResource("5_ovu2y")
-player = NodePath("../Player")
 
 [node name="AreaGoal" parent="." instance=ExtResource("6_3fy0c")]
 position = Vector2(-112, 56)
