@@ -132,8 +132,9 @@
 			* 因为`Area2D_AbilityGranter`重写了`Area2D_ForPlayer`的`_ready`，但没有调用它
 			* 在 Godot 中，当子类重写 _ready() 方法时，如果不调用 super._ready()，父类的 _ready() 方法就不会执行。
 	* [x] 把羊头黑幕也给改成拖到场景里就能用
+	* [x] 把`AreaGoal`也改成拖到场景里就能用
 * [ ] LookDev
-	* [ ] 制作一个包含所有流程的关卡
+	* [x] 制作一个包含所有流程的关卡
 	* 使用免费素材：
 		* UI
 		* 石头

@@ -85,4 +85,3 @@ tile_set = ExtResource("1_tis52")
 script = ExtResource("12_ounev")
 
 [connection signal="player_entered" from="AreaAbility_GoatBone" to="SwitchableWall" method="disable_layer" unbinds=1]
-[connection signal="player_entered" from="AreaGoal" to="." method="on_level_completed" unbinds=1]
