@@ -49,6 +49,7 @@ var abilities_status: Dictionary = {
 # Data need memo
 @onready var initial_position: Vector2 = global_position
 @onready var initial_scale: Vector2 = scale
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -71,6 +72,16 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, speed_y)
 
 	move_and_slide()
+	
+	# 根据移动状态切换动画
+	var has_duck := has_ability(Ability.Duck)
+	if velocity.length() > 0:
+		animated_sprite.play("run" if has_duck else "noduck_run")
+		# 根据移动方向翻转精灵
+		if direction_x != 0:
+			animated_sprite.flip_h = direction_x < 0
+	else:
+		animated_sprite.play("idle" if has_duck else "noduck_idle")
 
 func _input(event: InputEvent) -> void:
 	# 检测空格键按下

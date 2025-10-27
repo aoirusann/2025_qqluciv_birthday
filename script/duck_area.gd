@@ -1,8 +1,15 @@
 extends Area2D
 
 @export var impulse_strength: float = 500.0
+@export var duck_vfx_scene: PackedScene
 
 func do_impulse_on_stone():
+	# 生成duck_vfx特效
+	if duck_vfx_scene:
+		var vfx_instance = duck_vfx_scene.instantiate()
+		vfx_instance.position = Vector2.ZERO
+		add_child(vfx_instance)
+	
 	# 获取区域内所有重叠的物体
 	var overlapping_bodies = get_overlapping_bodies()
 	

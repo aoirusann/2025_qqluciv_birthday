@@ -1,7 +1,8 @@
-[gd_scene load_steps=15 format=3 uid="uid://tu4pwoaeq4ma"]
+[gd_scene load_steps=16 format=3 uid="uid://tu4pwoaeq4ma"]
 
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/player.gd" id="1_ij6vw"]
 [ext_resource type="Script" uid="uid://wb5ym5wph2wq" path="res://script/player_camera.gd" id="3_ghijl"]
+[ext_resource type="PackedScene" uid="uid://bxkkteng8gdgy" path="res://scenes/duck_vfx.tscn" id="3_o4126"]
 [ext_resource type="Script" uid="uid://c3grm8owa61ch" path="res://script/goatbone_light.gd" id="5_qu4a1"]
 [ext_resource type="Script" uid="uid://cjhsm1wyxnyv4" path="res://script/duck_area.gd" id="6_70d11"]
 [ext_resource type="Script" uid="uid://bjp13exg31jpq" path="res://script/left_click_bullet_emitter.gd" id="6_khinc"]
@@ -11,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://dg61q67geywor" path="res://scenes/aghost.tscn" id="9_bruh7"]
 [ext_resource type="Script" uid="uid://f0xquj0h3sch" path="res://script/node2d_editoronly.gd" id="9_d3wef"]
 [ext_resource type="Texture2D" uid="uid://mqwsujjyp0ci" path="res://assets/arrow-right-02-sharp.png" id="10_d3wef"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qu4a1"]
+radius = 140.0
 
 [sub_resource type="Gradient" id="Gradient_mdl7e"]
 offsets = PackedFloat32Array(0, 0.747826)
@@ -22,22 +26,22 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 metadata/_snap_enabled = true
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_qu4a1"]
-radius = 46.58
-
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_ij6vw")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.25, 0.25)
-sprite_frames = ExtResource("9_6eyey")
-animation = &"idle"
+[node name="DuckArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("6_70d11")
+duck_vfx_scene = ExtResource("3_o4126")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DuckArea"]
+shape = SubResource("CircleShape2D_qu4a1")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-build_mode = 1
-polygon = PackedVector2Array(-17, -49, -28, -40, -45, -24, -57, 5, -40, 13, -24, 47, -7, 53, 7, 53, 24, 46, 30, 30, 39, 16, 55, 4, 47, -19, 29, -40, 16, -50, 0, -53)
+polygon = PackedVector2Array(-24, -40, -32, -16, -16, 40, -8, 48, 8, 48, 16, 40, 32, -16, 24, -40, 0, -48)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)
@@ -50,13 +54,14 @@ scale = Vector2(4, 4)
 texture = SubResource("GradientTexture2D_qu4a1")
 script = ExtResource("5_qu4a1")
 
-[node name="DuckArea" type="Area2D" parent="."]
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("6_70d11")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("9_6eyey")
+animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DuckArea"]
-shape = SubResource("CircleShape2D_qu4a1")
+[node name="Aghost" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_bruh7")]
+position = Vector2(-22, -22)
+player = NodePath("..")
 
 [node name="LeftClickBulletEmitter" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("6_khinc")
@@ -67,11 +72,7 @@ bullet_data_array = Array[ExtResource("7_bruh7")]([ExtResource("8_6eyey")])
 script = ExtResource("9_d3wef")
 
 [node name="Sprite2D" type="Sprite2D" parent="LeftClickBulletEmitter/Node2D"]
-scale = Vector2(0.27, 0.27)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("10_d3wef")
-
-[node name="Aghost" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_bruh7")]
-position = Vector2(-22, -22)
-player = NodePath("..")
 
 [connection signal="trigger_duck" from="." to="DuckArea" method="do_impulse_on_stone"]
