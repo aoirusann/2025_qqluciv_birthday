@@ -1,6 +1,5 @@
-@tool
-extends BulletEmitter
 class_name LeftClickBulletEmitter
+extends BulletEmitter
 
 @export var player: Player = null
 

@@ -29,22 +29,22 @@ tile_map_data = PackedByteArray("AAANAO//AAACAAAAAAAMAO//AAABAAIAAAALAO//AAABAAA
 tile_set = ExtResource("1_tis52")
 
 [node name="AreaAbility_GoatBone" parent="." instance=ExtResource("2_x1hxh")]
-position = Vector2(288, -224)
+position = Vector2(32, 64)
 
 [node name="AreaAbility_Duck" parent="." instance=ExtResource("2_x1hxh")]
-position = Vector2(288, -96)
+position = Vector2(160, 64)
 ability_to_grant = 1
 
 [node name="AreaAbility_Bear" parent="." instance=ExtResource("2_x1hxh")]
-position = Vector2(288, 32)
+position = Vector2(288, 64)
 ability_to_grant = 2
 
 [node name="AreaAbility_Aghost" parent="." instance=ExtResource("2_x1hxh")]
-position = Vector2(288, 160)
+position = Vector2(384, 64)
 ability_to_grant = 3
 
 [node name="AreaAbility_Qiang" parent="." instance=ExtResource("2_x1hxh")]
-position = Vector2(288, 288)
+position = Vector2(480, 64)
 ability_to_grant = 4
 
 [node name="GoatboneDarkness" type="CanvasModulate" parent="."]
@@ -53,17 +53,17 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("3_6d1lm")
 
 [node name="AreaGoal" parent="." instance=ExtResource("4_p0l4k")]
-position = Vector2(-128, 64)
+position = Vector2(576, 64)
 
 [node name="Player" parent="." instance=ExtResource("5_6xcun")]
-position = Vector2(21, 76)
+position = Vector2(-88, 64)
 
 [node name="PlayerInitializer" type="Node" parent="."]
 script = ExtResource("6_gxkrc")
 abilities_to_grant = Array[int]([0, 1, 2, 3])
 
 [node name="Stones" type="Node2D" parent="."]
-position = Vector2(440, -96)
+position = Vector2(224, 64)
 metadata/_edit_group_ = true
 
 [node name="Stone" parent="Stones" instance=ExtResource("8_6d1lm")]
@@ -73,14 +73,14 @@ position = Vector2(0, -8)
 position = Vector2(0, 8)
 
 [node name="TimerBulletEmitter" parent="." instance=ExtResource("9_ounev")]
-position = Vector2(384, -32)
-rotation = 1.57079
+position = Vector2(232, 0)
+rotation = -0.0235958
 emit_interval = 0.42
 emit_offset = 0.15
 bullet_data_array = Array[ExtResource("10_asxup")]([ExtResource("11_vte4v"), ExtResource("12_xf7ps")])
 
 [node name="SwitchableWall" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAA2AOD/AAAAAAEAAQA2AOH/AAACAAEAAAA2AOL/AAAAAAEAAAA2AOP/AAAAAAEAAAA2AOT/AAAAAAEAAAA2AOX/AAACAAEAAAA2AOb/AAAAAAEAAAA2AOf/AAAAAAEAAgA=")
+tile_map_data = PackedByteArray("AAANABMAAAAAAAEAAgANABIAAAACAAEAAAANABEAAAAAAAEAAAANABAAAAACAAEAAAANAA8AAAAAAAEAAAANAA4AAAAAAAEAAAANAA0AAAACAAEAAAANAAwAAAAAAAEAAAANAAsAAAAAAAEAAAANAAoAAAACAAEAAAANAAkAAAACAAEAAAANAAgAAAAAAAEAAAANAAcAAAAAAAEAAAANAAYAAAAAAAEAAAANAAUAAAAAAAEAAAANAAQAAAACAAEAAAANAAMAAAAAAAEAAAANAAIAAAACAAEAAAANAAEAAAACAAEAAAANAAAAAAAAAAEAAAANAP//AAAAAAEAAQA=")
 tile_set = ExtResource("1_tis52")
 script = ExtResource("12_ounev")
 
