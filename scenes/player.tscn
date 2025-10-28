@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://tu4pwoaeq4ma"]
+[gd_scene load_steps=17 format=3 uid="uid://tu4pwoaeq4ma"]
 
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/player.gd" id="1_ij6vw"]
 [ext_resource type="Script" uid="uid://wb5ym5wph2wq" path="res://script/player_camera.gd" id="3_ghijl"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dg61q67geywor" path="res://scenes/aghost.tscn" id="9_bruh7"]
 [ext_resource type="Script" uid="uid://f0xquj0h3sch" path="res://script/node2d_editoronly.gd" id="9_d3wef"]
 [ext_resource type="Texture2D" uid="uid://mqwsujjyp0ci" path="res://assets/arrow-right-02-sharp.png" id="10_d3wef"]
+[ext_resource type="PackedScene" uid="uid://xsp0bm2ga24i" path="res://scenes/qiang.tscn" id="13_lkdrv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qu4a1"]
 radius = 140.0
@@ -49,6 +50,7 @@ script = ExtResource("3_ghijl")
 max_zoom = 6.0
 
 [node name="GoatboneLight" type="PointLight2D" parent="."]
+visible = false
 position = Vector2(6.67572e-06, 6.67572e-06)
 scale = Vector2(4, 4)
 texture = SubResource("GradientTexture2D_qu4a1")
@@ -75,4 +77,9 @@ script = ExtResource("9_d3wef")
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("10_d3wef")
 
+[node name="Qiang" parent="." node_paths=PackedStringArray("player") instance=ExtResource("13_lkdrv")]
+position = Vector2(-32, -48)
+player = NodePath("..")
+
+[connection signal="qiang_state_changed" from="." to="Qiang" method="on_qiang_state_changed"]
 [connection signal="trigger_duck" from="." to="DuckArea" method="do_impulse_on_stone"]

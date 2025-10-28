@@ -22,6 +22,7 @@ signal trigger_duck
 signal health_is_zero
 signal ability_granted(ability: Ability)
 signal ability_removed(ability: Ability)
+signal qiang_state_changed(qiang_x_active: bool, qiang_y_active: bool)
 
 @export_group("Player Movement")
 @export_range(10.0, 1000.0, 10.0) var SPEED = 300.0
@@ -98,21 +99,25 @@ func _input(event: InputEvent) -> void:
 				qiang_x_active = true
 				scale.x = initial_scale.x * qiang_scale_factor
 				print("Qiang能力: x轴缩小, 当前scale: ", scale)
+				qiang_state_changed.emit(qiang_x_active, qiang_y_active)
 			elif not event.pressed and qiang_x_active:
 				qiang_x_active = false
 				scale.x = initial_scale.x
 				print("Qiang能力: x轴恢复, 当前scale: ", scale)
-		
+				qiang_state_changed.emit(qiang_x_active, qiang_y_active)
+
 		# Alt键控制y轴缩放
 		elif event.keycode == KEY_ALT:
 			if event.pressed and not qiang_y_active:
 				qiang_y_active = true
 				scale.y = initial_scale.y * qiang_scale_factor
 				print("Qiang能力: y轴缩小, 当前scale: ", scale)
+				qiang_state_changed.emit(qiang_x_active, qiang_y_active)
 			elif not event.pressed and qiang_y_active:
 				qiang_y_active = false
 				scale.y = initial_scale.y
 				print("Qiang能力: y轴恢复, 当前scale: ", scale)
+				qiang_state_changed.emit(qiang_x_active, qiang_y_active)
 
 ## 赋予该Player一个能力
 func grant_ability(ability: Ability):

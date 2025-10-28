@@ -148,5 +148,7 @@
 		* ![](./pic/20251027.lucivqq本体动画与鸭子.gif)
 		* [x] aghost
 			* ![](./pic/20251028.aghost.gif)
-		* [ ] qiang
+		* [x] qiang
+			* ![](./pic/20251028.qiang.gif)
+		* [ ] 黑白熊
 * [ ] 关卡制作

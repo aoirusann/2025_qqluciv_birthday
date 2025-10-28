@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://po5o4mmbl65"]
+
+[ext_resource type="Texture2D" uid="uid://384eak4bqhop" path="res://assets/aoiqiang/idle.png" id="1_sgra3"]
+[ext_resource type="Texture2D" uid="uid://cc37bw71g4vqs" path="res://assets/aoiqiang/smile.png" id="2_3sr1s"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sgra3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3sr1s")
+}],
+"loop": true,
+"name": &"smile",
+"speed": 5.0
+}]
