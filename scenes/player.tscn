@@ -60,7 +60,7 @@ sprite_frames = ExtResource("9_6eyey")
 animation = &"idle"
 
 [node name="Aghost" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_bruh7")]
-position = Vector2(-22, -22)
+position = Vector2(32, -40)
 player = NodePath("..")
 
 [node name="LeftClickBulletEmitter" type="Node2D" parent="." node_paths=PackedStringArray("player")]

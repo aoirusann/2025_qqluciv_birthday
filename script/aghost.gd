@@ -10,7 +10,7 @@ var enabled: bool = false
 var is_invincible: bool = false
 var is_dead: bool = false
 
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 ## Reduce health if possible, return true if successful, return false if failed
 func decrease_health() -> bool:
@@ -36,7 +36,7 @@ func _enter_invincible_state() -> void:
 	is_invincible = true
 	print("一狗进入无敌状态")
 	# Play invincible animation
-	animated_sprite.play("invincible")
+	animation_player.play("invincible")
 	# Wait for invincible duration
 	await get_tree().create_timer(INVINCIBLE_DURATION).timeout
 	_enter_death_state()
@@ -46,7 +46,7 @@ func _enter_death_state() -> void:
 	is_invincible = false
 	is_dead = true
 	# Play die animation
-	animated_sprite.play("die")
+	animation_player.play("die")
 	print("一狗进入死亡状态")
 	# Wait for revive delay
 	await get_tree().create_timer(REVIVE_DELAY).timeout
@@ -56,7 +56,7 @@ func _enter_death_state() -> void:
 func revive() -> void:
 	is_dead = false
 	# Play alive animation
-	animated_sprite.play("alive")
+	animation_player.play("alive")
 	print("一狗复活")
 	# Recover health to maximum
 	health = MAX_HEALTH
@@ -71,6 +71,8 @@ func disable() -> void:
 	visible = false
 	enabled = false
 
+func _ready() -> void:
+	animation_player.play("alive")
 
 func _process(_delta: float) -> void:
 	if player and player.has_ability(Player.Ability.Aghost):
