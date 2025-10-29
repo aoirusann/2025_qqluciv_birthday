@@ -62,7 +62,7 @@ sprite_frames = ExtResource("9_6eyey")
 animation = &"idle"
 
 [node name="Aghost" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_bruh7")]
-position = Vector2(32, -40)
+position = Vector2(48, -40)
 player = NodePath("..")
 
 [node name="LeftClickBulletEmitter" type="Node2D" parent="." node_paths=PackedStringArray("player")]
@@ -78,7 +78,7 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("10_d3wef")
 
 [node name="Qiang" parent="." node_paths=PackedStringArray("player") instance=ExtResource("13_lkdrv")]
-position = Vector2(-32, -48)
+position = Vector2(-40, -48)
 player = NodePath("..")
 
 [connection signal="qiang_state_changed" from="." to="Qiang" method="on_qiang_state_changed"]

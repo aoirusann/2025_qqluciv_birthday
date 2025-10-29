@@ -75,14 +75,33 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	
 	# 根据移动状态切换动画
-	var has_duck := has_ability(Ability.Duck)
+	var ani_suffix: String
 	if velocity.length() > 0:
-		animated_sprite.play("run" if has_duck else "noduck_run")
-		# 根据移动方向翻转精灵
-		if direction_x != 0:
-			animated_sprite.flip_h = direction_x < 0
+		ani_suffix = "run"
+		animated_sprite.flip_h = direction_x < 0
 	else:
-		animated_sprite.play("idle" if has_duck else "noduck_idle")
+		ani_suffix = "idle"
+
+	# 根据能力状态切换动画
+	var ani_prefix: String
+	var has_goat := has_ability(Ability.GoatBone)
+	var has_duck := has_ability(Ability.Duck)
+	var has_bear := has_ability(Ability.Bear)
+	if not has_goat and not has_duck and not has_bear:
+		ani_prefix = ""
+	elif has_goat and not has_duck and not has_bear:
+		ani_prefix = "goat_"
+	elif has_goat and has_duck and not has_bear:
+		ani_prefix = "goat_duck_"
+	elif has_goat and has_duck and has_bear:
+		ani_prefix = "goat_duck_bear_"
+	else:
+		push_error("Unknown Status: has_goat: %s, has_duck: %s, has_bear: %s" % [has_goat, has_duck, has_bear])
+
+	# 播放动画
+	var ani_name: String = "%s%s" % [ani_prefix, ani_suffix]
+	animated_sprite.play(ani_name)
+	# 根据移动方向翻转精灵
 
 func _input(event: InputEvent) -> void:
 	# 检测空格键按下
