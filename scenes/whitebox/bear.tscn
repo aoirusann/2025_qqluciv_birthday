@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_7es0b"]
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="2_sbd2e"]
-[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/AreaAbilityGranter.tscn" id="3_ng4eh"]
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="3_ng4eh"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="4_6bol1"]
 [ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="4_hjqt7"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="5_hjqt7"]

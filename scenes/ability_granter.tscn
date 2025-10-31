@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cjyyfmu2qp1qx"]
-
-[ext_resource type="Script" uid="uid://cvyaj7nxpj6ym" path="res://script/area_ability_granter.gd" id="1_4usoy"]
-
-[node name="AbilityGranter" type="Node"]
-script = ExtResource("1_4usoy")

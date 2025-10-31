@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwae6b2kdfjgk"]
+
+[ext_resource type="Texture2D" uid="uid://vb1uea6geic8" path="res://assets/魔法阵.png" id="1_78awb"]
+[ext_resource type="Script" uid="uid://o4hwk146nw30" path="res://script/旋转魔法阵.gd" id="1_wp4wx"]
+
+[sub_resource type="Animation" id="Animation_78awb"]
+resource_name = "rotation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="Animation" id="Animation_wp4wx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hrwbn"]
+_data = {
+&"RESET": SubResource("Animation_wp4wx"),
+&"rotation": SubResource("Animation_78awb")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_wp4wx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("1_78awb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hrwbn")
+}
+speed_scale = 0.05

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxt5fqapmihcd"]
+
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="1_14w7d"]
+[ext_resource type="Texture2D" uid="uid://cvyu5ujhaefy1" path="res://assets/duck.png" id="3_0u77i"]
+
+[node name="AreaAbility_Duck" instance=ExtResource("1_14w7d")]
+ability_to_grant = 1
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("3_0u77i")

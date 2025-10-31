@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://cowh51m4cc650"]
+
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="1_vhj31"]
+
+[node name="AreaAbility_Goat" instance=ExtResource("1_vhj31")]

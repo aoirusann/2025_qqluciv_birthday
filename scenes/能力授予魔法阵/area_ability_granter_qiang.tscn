@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://df7uiimead2ad"]
+
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="1_ofl2x"]
+[ext_resource type="Texture2D" uid="uid://384eak4bqhop" path="res://assets/aoiqiang/idle.png" id="2_ofl2x"]
+
+[node name="AreaAbility_Qiang" instance=ExtResource("1_ofl2x")]
+ability_to_grant = 4
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_ofl2x")

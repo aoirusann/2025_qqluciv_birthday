@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://8u7jqw7mlppb"]
+
+[ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="1_th63x"]
+[ext_resource type="Texture2D" uid="uid://bgjcdlbeg3xc0" path="res://assets/bear.png" id="2_th63x"]
+
+[node name="AreaAbility_Bear" instance=ExtResource("1_th63x")]
+ability_to_grant = 2
+
+[node name="Sprite2D" parent="." index="2"]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_th63x")

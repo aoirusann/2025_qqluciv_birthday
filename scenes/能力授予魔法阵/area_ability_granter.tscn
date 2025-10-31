@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://cw5aci7e1mxk1"]
+
+[ext_resource type="Script" uid="uid://di77aaaujchvs" path="res://script/area2d_ability_granter.gd" id="1_p7532"]
+[ext_resource type="PackedScene" uid="uid://bwae6b2kdfjgk" path="res://scenes/旋转魔法阵.tscn" id="2_p7532"]
+[ext_resource type="PackedScene" uid="uid://bbnwjamntui4" path="res://scenes/法阵里上下漂浮的东西.tscn" id="3_e2xxv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ei0c3"]
+radius = 46.9
+
+[node name="AreaAbilityGranter" type="Area2D"]
+collision_mask = 7
+script = ExtResource("1_p7532")
+metadata/_custom_type_script = "uid://di77aaaujchvs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ei0c3")
+
+[node name="旋转魔法阵" parent="." instance=ExtResource("2_p7532")]
+
+[node name="Sprite2D" parent="." instance=ExtResource("3_e2xxv")]
+scale = Vector2(0.1, 0.1)
