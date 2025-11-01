@@ -67,10 +67,10 @@ position = Vector2(224, 64)
 metadata/_edit_group_ = true
 
 [node name="Stone" parent="Stones" instance=ExtResource("8_6d1lm")]
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 
 [node name="Stone2" parent="Stones" instance=ExtResource("8_6d1lm")]
-position = Vector2(0, 8)
+position = Vector2(0, 64)
 
 [node name="TimerBulletEmitter" parent="." instance=ExtResource("9_ounev")]
 position = Vector2(232, 0)

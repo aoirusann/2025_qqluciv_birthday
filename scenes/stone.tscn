@@ -1,16 +1,19 @@
-[gd_scene load_steps=2 format=3 uid="uid://diihvyxxtgiaj"]
+[gd_scene load_steps=3 format=3 uid="uid://diihvyxxtgiaj"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmt60"]
-size = Vector2(16, 16)
+[ext_resource type="Texture2D" uid="uid://bmiwyp2ybca81" path="res://assets/ishi_stone.png" id="1_hmdus"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hmdus"]
+radius = 45.0111
 
 [node name="Stone" type="RigidBody2D" groups=["stone"]]
 collision_layer = 2
 collision_mask = 7
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_bmt60")
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_hmdus")
+offset = Vector2(4.515, 0)
 
-[node name="Polygon2D" type="Polygon2D" parent="."]
-color = Color(0.228789, 0.192007, 0.0381064, 1)
-polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hmdus")
