@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bp1ofj18idk8g"]
+
+[ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="1_ueoc5"]
+
+[node name="GoatboneDarkness" type="CanvasModulate"]
+visible = false
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_ueoc5")
