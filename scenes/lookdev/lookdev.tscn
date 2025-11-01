@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://objwtc8h4pwv"]
+[gd_scene load_steps=20 format=4 uid="uid://objwtc8h4pwv"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_asxup"]
 [ext_resource type="TileSet" uid="uid://sk0aorwfc6np" path="res://resources/wall_tile_set.tres" id="2_kcbed"]
@@ -12,11 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://bbbbld7cwkqqb" path="res://scenes/能力授予魔法阵/area_ability_granter_aghost.tscn" id="6_vq0k4"]
 [ext_resource type="PackedScene" uid="uid://df7uiimead2ad" path="res://scenes/能力授予魔法阵/area_ability_granter_qiang.tscn" id="7_vq0k4"]
 [ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="8_6d1lm"]
-[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/timer_bullet_emitter.tscn" id="9_ounev"]
-[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="10_asxup"]
-[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="11_vte4v"]
 [ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="12_ounev"]
-[ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="12_xf7ps"]
+[ext_resource type="PackedScene" uid="uid://3otqs8a2p680" path="res://scenes/言弹发射器/timer_bullet_emitter_大炮.tscn" id="14_vte4v"]
+[ext_resource type="PackedScene" uid="uid://cbpdkq3sgiyjm" path="res://scenes/言弹发射器/timer_bullet_emitter_坦克.tscn" id="15_xf7ps"]
+[ext_resource type="PackedScene" uid="uid://cgo3i667lcisp" path="res://scenes/言弹发射器/timer_bullet_emitter_战斗机.tscn" id="16_dli65"]
+[ext_resource type="PackedScene" uid="uid://c2uec0jfjyugy" path="res://scenes/言弹发射器/timer_bullet_emitter_军舰.tscn" id="17_vq0k4"]
+[ext_resource type="PackedScene" uid="uid://do4thgslsm3ol" path="res://scenes/言弹发射器/timer_bullet_emitter_龟派气功.tscn" id="18_kcbed"]
+[ext_resource type="PackedScene" uid="uid://crriw4twe842m" path="res://scenes/言弹发射器/timer_bullet_emitter_来复枪.tscn" id="19_0g0cp"]
 
 [node name="Lookdev" type="Node2D"]
 script = ExtResource("1_asxup")
@@ -72,16 +74,28 @@ position = Vector2(0, -16)
 [node name="Stone2" parent="Stones" instance=ExtResource("8_6d1lm")]
 position = Vector2(0, 64)
 
-[node name="TimerBulletEmitter" parent="." instance=ExtResource("9_ounev")]
-position = Vector2(232, 0)
-rotation = -0.0235958
-emit_interval = 0.42
-emit_offset = 0.15
-bullet_data_array = Array[ExtResource("10_asxup")]([ExtResource("11_vte4v"), ExtResource("12_xf7ps")])
-
 [node name="SwitchableWall" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAGAAkAAAADAAsAAAAGAAgAAAADAAoAAAAGAAcAAAADAAoAAAAGAAYAAAADAAoAAAAGAAUAAAADAAoAAAAGAAQAAAADAAoAAAAGAAMAAAADAAoAAAAGAAIAAAADAAoAAAAGAAEAAAADAAoAAAAGAAAAAAADAAoAAAAGAP//AAADAAkAAAA=")
 tile_set = ExtResource("2_kcbed")
 script = ExtResource("12_ounev")
+
+[node name="发射器_大炮" parent="." instance=ExtResource("14_vte4v")]
+position = Vector2(240, 200)
+
+[node name="发射器_坦克" parent="." instance=ExtResource("15_xf7ps")]
+position = Vector2(272, 408)
+
+[node name="发射器_战斗机" parent="." instance=ExtResource("16_dli65")]
+position = Vector2(256, -32)
+
+[node name="TimerBulletEmitter军舰" parent="." instance=ExtResource("17_vq0k4")]
+position = Vector2(336, 320)
+scale = Vector2(-1, 1)
+
+[node name="TimerBulletEmitter军舰2" parent="." instance=ExtResource("18_kcbed")]
+position = Vector2(232, -112)
+
+[node name="TimerBulletEmitter军舰3" parent="." instance=ExtResource("19_0g0cp")]
+position = Vector2(248, -152)
 
 [connection signal="player_entered" from="AreaAbility_Goat" to="SwitchableWall" method="disable_layer" unbinds=1]

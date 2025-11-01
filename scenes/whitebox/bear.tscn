@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://deuolsmd845g4" path="res://assets/actor.png" id="4_hjqt7"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="5_hjqt7"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="6_o8ses"]
-[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/timer_bullet_emitter.tscn" id="8_7es0b"]
+[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="8_7es0b"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="8_vhv1i"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="9_ng4eh"]
 [ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="10_hjqt7"]

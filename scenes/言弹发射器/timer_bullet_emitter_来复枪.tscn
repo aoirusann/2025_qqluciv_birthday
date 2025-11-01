@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://crriw4twe842m"]
+
+[ext_resource type="Texture2D" uid="uid://cq8hk46207gfd" path="res://assets/hinawaju.png" id="1_vindl"]
+[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="2_klgjm"]
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="3_72n1g"]
+[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="4_bkmt3"]
+
+[node name="TimerBulletEmitter军舰" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-27, 1)
+rotation = 0.570723
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_vindl")
+
+[node name="TimerBulletEmitter" parent="." instance=ExtResource("2_klgjm")]
+position = Vector2(3, -1)
+bullet_data_array = Array[ExtResource("3_72n1g")]([ExtResource("4_bkmt3")])

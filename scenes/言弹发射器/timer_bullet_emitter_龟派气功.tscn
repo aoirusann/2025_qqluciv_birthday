@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3 uid="uid://do4thgslsm3ol"]
+
+[ext_resource type="Texture2D" uid="uid://dkaxkoelh0aho" path="res://assets/energy_ha_onlyperson.png" id="1_s8mve"]
+[ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="2_3kdjh"]
+[ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="3_4jhp8"]
+[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="4_4rgfy"]
+
+[node name="TimerBulletEmitter军舰" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_s8mve")
+
+[node name="TimerBulletEmitter" parent="." instance=ExtResource("2_3kdjh")]
+position = Vector2(3, -1)
+bullet_data_array = Array[ExtResource("3_4jhp8")]([ExtResource("4_4rgfy")])
