@@ -1,13 +1,7 @@
 extends CharacterBody2D
 class_name Bullet
 
-var _bullet_data: BulletData = null
-@export var bullet_data: BulletData:
-	get:
-		return _bullet_data
-	set(value):
-		_bullet_data = value
-		update_by_resource()
+@export var bullet_data: BulletData = null
 
 ## Maximum lifetime of the bullet in seconds
 @export var max_lifetime: float = 5.0
@@ -38,10 +32,12 @@ func adjust_label_rotation() -> void:
 
 func _ready() -> void:
 	adjust_label_rotation()
+	update_by_resource()
 
 ## Update the bullet with the bullet data
 func set_bullet_data(in_bullet_data: BulletData) -> void:
 	bullet_data = in_bullet_data.duplicate()
+	update_by_resource()
 
 ## Update the collision shape to match the label size
 func update_by_resource() -> void:
@@ -52,9 +48,12 @@ func update_by_resource() -> void:
 	# Check child's validation
 	var label: Label = $Label
 	var collision_shape: CollisionShape2D = $CollisionShape2D
+	var scalable_sprite: ScalableSprite = $ScalableSprite
 	if not label:
 		return
 	if not collision_shape:
+		return
+	if not scalable_sprite:
 		return
 
 	# Update the label text
@@ -94,6 +93,9 @@ func update_by_resource() -> void:
 			set_collision_layer_value(5, true)
 			set_collision_mask_value(1, true)
 			set_collision_mask_value(2, true)
+
+	# Update the scalable sprite to match the label size
+	scalable_sprite.update_mid_size(label.get_global_rect().size)
 
 func _physics_process(delta: float) -> void:
 	# Update lifetime and check if bullet should be destroyed

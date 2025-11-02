@@ -1,10 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://c2uec0jfjyugy"]
+[gd_scene load_steps=7 format=3 uid="uid://c2uec0jfjyugy"]
 
 [ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="1_boo5r"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="2_ntex6"]
 [ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="3_ngacv"]
 [ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="4_8wm8g"]
 [ext_resource type="Texture2D" uid="uid://bwcetbr6f6wls" path="res://assets/senkan.png" id="5_boo5r"]
+
+[sub_resource type="Resource" id="Resource_boo5r"]
+script = ExtResource("2_ntex6")
+bullet_type = 0
+speed = 200.0
+text = "1415926abcdefgKKK✈️"
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="发射器_军舰" type="Node2D"]
 
@@ -20,4 +27,4 @@ bullet_data_array = Array[ExtResource("2_ntex6")]([ExtResource("3_ngacv")])
 [node name="TimerBulletEmitter2" parent="." instance=ExtResource("1_boo5r")]
 position = Vector2(-24, 0)
 rotation = -3.14159
-bullet_data_array = Array[ExtResource("2_ntex6")]([ExtResource("4_8wm8g")])
+bullet_data_array = Array[ExtResource("2_ntex6")]([ExtResource("4_8wm8g"), SubResource("Resource_boo5r")])

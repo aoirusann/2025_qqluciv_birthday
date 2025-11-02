@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvxdx7g06gxgy"]
+
+[ext_resource type="Script" uid="uid://d3k5s2hwnl7ye" path="res://script/scalable_sprite.gd" id="1_41sbu"]
+[ext_resource type="Texture2D" uid="uid://swg8bs8b4sfa" path="res://assets/gin_dangan_silver_bullet.head.png" id="1_o8fqv"]
+[ext_resource type="Texture2D" uid="uid://deibsc64jmlkt" path="res://assets/gin_dangan_silver_bullet.mid.png" id="2_41sbu"]
+[ext_resource type="Texture2D" uid="uid://d4aq1mv3m1kr7" path="res://assets/gin_dangan_silver_bullet.tail.png" id="3_k8co7"]
+
+[node name="ScalableSprite" type="Node2D"]
+script = ExtResource("1_41sbu")
+
+[node name="Head" type="Sprite2D" parent="."]
+position = Vector2(142, 0)
+texture = ExtResource("1_o8fqv")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(15, 47, 141, 156)
+
+[node name="Mid" type="Sprite2D" parent="."]
+texture = ExtResource("2_41sbu")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(156, 47, 144, 156)
+
+[node name="Tail" type="Sprite2D" parent="."]
+position = Vector2(-114, 0)
+texture = ExtResource("3_k8co7")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(300, 47, 85, 157)
