@@ -30,7 +30,7 @@ func adjust_label_rotation() -> void:
 	else:
 		label.rotation = 0
 
-func _ready() -> void:
+func _process(_delta: float) -> void:
 	adjust_label_rotation()
 	update_by_resource()
 
