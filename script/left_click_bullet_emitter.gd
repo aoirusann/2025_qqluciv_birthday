@@ -11,8 +11,8 @@ func _input(event: InputEvent) -> void:
 	# Check if the player is valid and has the ability of Bear
 	if not player:
 		return
-	if not player.has_ability(Player.Ability.Bear):
-		return
+	#if not player.has_ability(Player.Ability.Bear):
+		#return
 	
 	# Check if the event is a left mouse button click
 	if event is InputEventMouseButton:

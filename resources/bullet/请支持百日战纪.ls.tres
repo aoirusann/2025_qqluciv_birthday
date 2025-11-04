@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bitireqlcvgwl"]
+
+[ext_resource type="FontFile" uid="uid://dlcygfgi3aoih" path="res://assets/font/ZCOOLKuaiLe-Regular.ttf" id="1_gq4pn"]
+
+[resource]
+font = ExtResource("1_gq4pn")
+font_size = 40
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)

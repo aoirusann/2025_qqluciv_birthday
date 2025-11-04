@@ -79,23 +79,23 @@ tile_map_data = PackedByteArray("AAAGAAkAAAADAAsAAAAGAAgAAAADAAoAAAAGAAcAAAADAAo
 tile_set = ExtResource("2_kcbed")
 script = ExtResource("12_ounev")
 
-[node name="发射器_大炮" parent="." instance=ExtResource("14_vte4v")]
-position = Vector2(240, 200)
-
-[node name="发射器_坦克" parent="." instance=ExtResource("15_xf7ps")]
-position = Vector2(272, 408)
-
-[node name="发射器_战斗机" parent="." instance=ExtResource("16_dli65")]
-position = Vector2(256, -32)
-
-[node name="TimerBulletEmitter军舰" parent="." instance=ExtResource("17_vq0k4")]
-position = Vector2(336, 320)
+[node name="发射器_军舰" parent="." instance=ExtResource("17_vq0k4")]
+position = Vector2(218, 458)
 scale = Vector2(-1, 1)
 
-[node name="TimerBulletEmitter军舰2" parent="." instance=ExtResource("18_kcbed")]
-position = Vector2(232, -112)
+[node name="发射器_坦克" parent="." instance=ExtResource("15_xf7ps")]
+position = Vector2(272, 202)
 
-[node name="TimerBulletEmitter军舰3" parent="." instance=ExtResource("19_0g0cp")]
-position = Vector2(248, -152)
+[node name="发射器_大炮" parent="." instance=ExtResource("14_vte4v")]
+position = Vector2(259, -38)
+
+[node name="发射器_战斗机" parent="." instance=ExtResource("16_dli65")]
+position = Vector2(265, 350)
+
+[node name="发射器_来复枪" parent="." instance=ExtResource("19_0g0cp")]
+position = Vector2(254, -81)
+
+[node name="发射器_发波" parent="." instance=ExtResource("18_kcbed")]
+position = Vector2(259, -159)
 
 [connection signal="player_entered" from="AreaAbility_Goat" to="SwitchableWall" method="disable_layer" unbinds=1]

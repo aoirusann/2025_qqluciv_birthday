@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cqqi4u6ao8dsh"]
+
+[ext_resource type="FontFile" uid="uid://sqfkeq2ygpcm" path="res://assets/font/NaikaiFont-SemiBold-2.ttf" id="1_k6vao"]
+
+[resource]
+font = ExtResource("1_k6vao")
+font_size = 30
+font_color = Color(0.98, 0.4018, 0.729447, 1)
+shadow_color = Color(0, 0, 0, 0.529412)

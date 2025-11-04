@@ -1,14 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://3otqs8a2p680"]
+[gd_scene load_steps=7 format=3 uid="uid://3otqs8a2p680"]
 
 [ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="1_76t5y"]
 [ext_resource type="Texture2D" uid="uid://bls35dkj5nal0" path="res://assets/war_taihou.png" id="2_m4sxp"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="2_n1sx0"]
-[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="3_a6bj7"]
-[ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="4_x5hir"]
+[ext_resource type="LabelSettings" uid="uid://sxh6i832tyry" path="res://resources/bullet/生气.ls.tres" id="6_a6bj7"]
+
+[sub_resource type="Resource" id="Resource_n1sx0"]
+script = ExtResource("2_n1sx0")
+bullet_type = 0
+speed = 150.0
+text = "💢💢💢"
+label_settings = ExtResource("6_a6bj7")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
+[sub_resource type="Resource" id="Resource_qqb1s"]
+script = ExtResource("2_n1sx0")
+bullet_type = 0
+speed = 150.0
+text = "⁉️‼️⁉️‼️⁉️‼️"
+label_settings = ExtResource("6_a6bj7")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="发射器_大炮" instance=ExtResource("1_76t5y")]
 rotation = -0.610865
-bullet_data_array = Array[ExtResource("2_n1sx0")]([ExtResource("3_a6bj7"), ExtResource("4_x5hir")])
+emit_interval = 3.0
+bullet_data_array = Array[ExtResource("2_n1sx0")]([SubResource("Resource_n1sx0"), SubResource("Resource_qqb1s")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]
 position = Vector2(-36, 3.8147e-06)

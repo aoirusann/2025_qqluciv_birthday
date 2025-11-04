@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dhm7uxvldmybh"]
+
+[ext_resource type="FontFile" uid="uid://4sxvos3ujwhf" path="res://assets/font/ZiKuXingQiuFeiYangTi-2.ttf" id="1_515u6"]
+
+[resource]
+font = ExtResource("1_515u6")
+font_size = 40
+font_color = Color(0.785232, 0.647897, 0.336947, 1)
+outline_color = Color(0.490635, 0.030901, 0.173513, 1)
+shadow_color = Color(0, 0, 0, 1)

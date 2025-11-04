@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://tu4pwoaeq4ma"]
+[gd_scene load_steps=22 format=3 uid="uid://tu4pwoaeq4ma"]
 
 [ext_resource type="Script" uid="uid://cl1ilthbo7pi6" path="res://script/player.gd" id="1_ij6vw"]
 [ext_resource type="Script" uid="uid://wb5ym5wph2wq" path="res://script/player_camera.gd" id="3_ghijl"]
@@ -7,11 +7,12 @@
 [ext_resource type="Script" uid="uid://cjhsm1wyxnyv4" path="res://script/duck_area.gd" id="6_70d11"]
 [ext_resource type="Script" uid="uid://bjp13exg31jpq" path="res://script/left_click_bullet_emitter.gd" id="6_khinc"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="7_bruh7"]
-[ext_resource type="Resource" uid="uid://cjdur16nykplj" path="res://resources/bullet/gendan1.tres" id="8_6eyey"]
 [ext_resource type="SpriteFrames" uid="uid://bljvflf5epfph" path="res://resources/player_sprite_frames.tres" id="9_6eyey"]
 [ext_resource type="PackedScene" uid="uid://dg61q67geywor" path="res://scenes/aghost.tscn" id="9_bruh7"]
 [ext_resource type="Script" uid="uid://f0xquj0h3sch" path="res://script/node2d_editoronly.gd" id="9_d3wef"]
 [ext_resource type="Texture2D" uid="uid://mqwsujjyp0ci" path="res://assets/arrow-right-02-sharp.png" id="10_d3wef"]
+[ext_resource type="LabelSettings" uid="uid://dwpldp03eg5me" path="res://resources/bullet/喵.tres" id="10_lkdrv"]
+[ext_resource type="LabelSettings" uid="uid://cqqi4u6ao8dsh" path="res://resources/bullet/梆.tres" id="11_p7iby"]
 [ext_resource type="PackedScene" uid="uid://xsp0bm2ga24i" path="res://scenes/qiang.tscn" id="13_lkdrv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qu4a1"]
@@ -26,6 +27,38 @@ gradient = SubResource("Gradient_mdl7e")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 metadata/_snap_enabled = true
+
+[sub_resource type="Resource" id="Resource_0rnld"]
+script = ExtResource("7_bruh7")
+bullet_type = 1
+speed = 300.0
+text = "喵~"
+label_settings = ExtResource("10_lkdrv")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
+[sub_resource type="Resource" id="Resource_lkdrv"]
+script = ExtResource("7_bruh7")
+bullet_type = 1
+speed = 300.0
+text = "汪~"
+label_settings = ExtResource("10_lkdrv")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
+[sub_resource type="Resource" id="Resource_jfpux"]
+script = ExtResource("7_bruh7")
+bullet_type = 1
+speed = 300.0
+text = "梆！"
+label_settings = ExtResource("11_p7iby")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
+[sub_resource type="Resource" id="Resource_srp4u"]
+script = ExtResource("7_bruh7")
+bullet_type = 1
+speed = 300.0
+text = "揍你！"
+label_settings = ExtResource("11_p7iby")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 4
@@ -68,7 +101,7 @@ player = NodePath("..")
 [node name="LeftClickBulletEmitter" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("6_khinc")
 player = NodePath("..")
-bullet_data_array = Array[ExtResource("7_bruh7")]([ExtResource("8_6eyey")])
+bullet_data_array = Array[ExtResource("7_bruh7")]([SubResource("Resource_0rnld"), SubResource("Resource_lkdrv"), SubResource("Resource_jfpux"), SubResource("Resource_srp4u")])
 
 [node name="Node2D" type="Node2D" parent="LeftClickBulletEmitter"]
 script = ExtResource("9_d3wef")

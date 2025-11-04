@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgigiaj5u4jdt"]
+
+[ext_resource type="PackedScene" uid="uid://cgo3i667lcisp" path="res://scenes/言弹发射器/timer_bullet_emitter_战斗机.tscn" id="5_iutl1"]
+
+[node name="LookdevBullet" type="Node2D"]
+
+[node name="发射器_战斗机" parent="." instance=ExtResource("5_iutl1")]

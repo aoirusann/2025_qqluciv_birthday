@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://ci00nd4rhu4qk"]
+
+[ext_resource type="FontFile" uid="uid://b05112op238al" path="res://assets/font/MaoKenShiJinHei-2.ttf" id="1_1tnqs"]
+
+[resource]
+font = ExtResource("1_1tnqs")
+font_size = 35
+font_color = Color(0.715833, 0.45, 1, 1)
+shadow_color = Color(0, 0, 0, 1)

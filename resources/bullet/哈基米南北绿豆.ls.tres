@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://yxbfgos4ekwk"]
+
+[ext_resource type="FontFile" uid="uid://layydujfwfwy" path="res://assets/font/JinNianYeYaoJiaYouYa-2.ttf" id="1_o7pny"]
+
+[resource]
+font = ExtResource("1_o7pny")
+font_size = 40
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)

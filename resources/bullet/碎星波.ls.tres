@@ -1,0 +1,11 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cja03rsravevw"]
+
+[ext_resource type="FontFile" uid="uid://b2prophiyx0lx" path="res://assets/font/AaJianHaoTi-2.ttf" id="1_425sb"]
+
+[resource]
+font = ExtResource("1_425sb")
+font_size = 40
+outline_size = 3
+outline_color = Color(3.74457e-05, 0.221068, 0.661588, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)

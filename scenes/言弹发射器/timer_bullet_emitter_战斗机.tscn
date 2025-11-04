@@ -1,13 +1,29 @@
-[gd_scene load_steps=6 format=3 uid="uid://cgo3i667lcisp"]
+[gd_scene load_steps=7 format=3 uid="uid://cgo3i667lcisp"]
 
 [ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="1_0dj2u"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="2_fotae"]
-[ext_resource type="Resource" uid="uid://ci8108ms7opm2" path="res://resources/bullet/gossip1.tres" id="3_wvnmk"]
-[ext_resource type="Resource" uid="uid://fn8wf7bl8gsy" path="res://resources/bullet/gossip2.tres" id="4_kd5gb"]
 [ext_resource type="Texture2D" uid="uid://cs5pmx802w86" path="res://assets/war_gunyou_helicopter.png" id="5_0dj2u"]
+[ext_resource type="LabelSettings" uid="uid://bcbrf56rkkcml" path="res://resources/bullet/地雷妹.ls.tres" id="6_fotae"]
+
+[sub_resource type="Resource" id="Resource_0dj2u"]
+script = ExtResource("2_fotae")
+bullet_type = 0
+speed = 200.0
+text = "捅死你🔪捅死你🔪"
+label_settings = ExtResource("6_fotae")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
+[sub_resource type="Resource" id="Resource_0tosx"]
+script = ExtResource("2_fotae")
+bullet_type = 0
+speed = 200.0
+text = "我会一直看着你👁️👁️"
+label_settings = ExtResource("6_fotae")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="发射器_战斗机" instance=ExtResource("1_0dj2u")]
-bullet_data_array = Array[ExtResource("2_fotae")]([ExtResource("3_wvnmk"), ExtResource("4_kd5gb")])
+emit_interval = 3.5
+bullet_data_array = Array[ExtResource("2_fotae")]([SubResource("Resource_0dj2u"), SubResource("Resource_0tosx")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]
 position = Vector2(-42, -22)

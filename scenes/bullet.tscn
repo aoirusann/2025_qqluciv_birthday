@@ -12,12 +12,13 @@ collision_layer = 8
 collision_mask = 7
 script = ExtResource("1_mkf8s")
 bullet_data = ExtResource("2_l5glv")
-max_lifetime = 99999.0
+max_lifetime = 30.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_h1aey")
 
 [node name="ScalableSprite" parent="." instance=ExtResource("2_y25gk")]
+y_margin = 1.0
 
 [node name="Label" type="Label" parent="."]
 anchors_preset = 8
@@ -26,9 +27,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -32.0
-offset_top = -11.5
+offset_top = -15.0
 offset_right = 32.0
-offset_bottom = 11.5
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "你好世界"

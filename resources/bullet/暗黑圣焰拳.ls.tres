@@ -1,0 +1,11 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://78y5kkken227"]
+
+[ext_resource type="FontFile" uid="uid://5f071r0ff14v" path="res://assets/font/SanJiPoMoTi-2.ttf" id="1_3sdnn"]
+
+[resource]
+font = ExtResource("1_3sdnn")
+font_size = 40
+outline_size = 3
+outline_color = Color(0.529468, 0, 0.177589, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)

@@ -1,0 +1,11 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://u1127y7fn37d"]
+
+[ext_resource type="FontFile" uid="uid://dlcygfgi3aoih" path="res://assets/font/ZCOOLKuaiLe-Regular.ttf" id="1_ekf8j"]
+
+[resource]
+font = ExtResource("1_ekf8j")
+font_size = 35
+font_color = Color(0.97, 0.8342, 0.97, 1)
+outline_color = Color(0.368627, 0.709804, 0.533333, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 1)

@@ -1,10 +1,15 @@
-[gd_resource type="Resource" script_class="BulletData" load_steps=2 format=3 uid="uid://ci8108ms7opm2"]
+[gd_resource type="Resource" script_class="BulletData" load_steps=4 format=3 uid="uid://ci8108ms7opm2"]
 
+[ext_resource type="FontFile" uid="uid://b2prophiyx0lx" path="res://assets/font/AaJianHaoTi-2.ttf" id="1_1mutp"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="1_qnc0n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vw6j"]
+font = ExtResource("1_1mutp")
 
 [resource]
 script = ExtResource("1_qnc0n")
 bullet_type = 0
-speed = 200.0
-text = "gossip1"
+speed = 50.0
+text = "噼里啪啦！"
+label_settings = SubResource("LabelSettings_3vw6j")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"
