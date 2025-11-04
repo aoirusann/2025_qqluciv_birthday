@@ -9,6 +9,8 @@ radius = 45.0111
 collision_layer = 2
 collision_mask = 7
 gravity_scale = 0.0
+linear_damp = 5.0
+angular_damp = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.4, 0.4)

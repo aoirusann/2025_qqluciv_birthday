@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c2uec0jfjyugy"]
+[gd_scene load_steps=14 format=3 uid="uid://c2uec0jfjyugy"]
 
 [ext_resource type="PackedScene" uid="uid://bnhwcfjur17jj" path="res://scenes/言弹发射器/timer_bullet_emitter.tscn" id="1_boo5r"]
 [ext_resource type="Script" uid="uid://e6bqcr3n64vk" path="res://script/bullet_data.gd" id="2_ntex6"]
@@ -7,6 +7,7 @@
 [ext_resource type="LabelSettings" uid="uid://ci00nd4rhu4qk" path="res://resources/bullet/梗.ls.tres" id="5_ntex6"]
 [ext_resource type="LabelSettings" uid="uid://yxbfgos4ekwk" path="res://resources/bullet/哈基米南北绿豆.ls.tres" id="6_ntex6"]
 [ext_resource type="LabelSettings" uid="uid://u1127y7fn37d" path="res://resources/bullet/曼波.ls.tres" id="7_ngacv"]
+[ext_resource type="LabelSettings" uid="uid://b1hfliyu0xtj8" path="res://resources/bullet/啊米诺斯.ls.tres" id="8_8wm8g"]
 
 [sub_resource type="Resource" id="Resource_ntex6"]
 script = ExtResource("2_ntex6")
@@ -40,6 +41,14 @@ text = "曼波？"
 label_settings = ExtResource("7_ngacv")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
+[sub_resource type="Resource" id="Resource_peqdl"]
+script = ExtResource("2_ntex6")
+bullet_type = 0
+speed = 200.0
+text = "啊米诺斯！"
+label_settings = ExtResource("8_8wm8g")
+metadata/_custom_type_script = "uid://e6bqcr3n64vk"
+
 [node name="发射器_军舰" type="Node2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -57,4 +66,11 @@ bullet_data_array = Array[ExtResource("2_ntex6")]([SubResource("Resource_ntex6")
 position = Vector2(-26, -37)
 rotation = -3.14159
 emit_interval = 1.5
-bullet_data_array = Array[ExtResource("2_ntex6")]([SubResource("Resource_ngacv"), SubResource("Resource_boo5r")])
+bullet_data_array = Array[ExtResource("2_ntex6")]([SubResource("Resource_ngacv"), SubResource("Resource_boo5r"), SubResource("Resource_peqdl")])
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "啊米诺斯！"
+label_settings = ExtResource("8_8wm8g")

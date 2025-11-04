@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://drgfqlagsk31h"]
+
+[ext_resource type="Script" uid="uid://d3tsdkhjnw4re" path="res://script/bullet.gd" id="1_7pk41"]
+[ext_resource type="Resource" uid="uid://cjdur16nykplj" path="res://resources/bullet/gendan1.tres" id="2_4btr8"]
+[ext_resource type="PackedScene" uid="uid://bvxdx7g06gxgy" path="res://scenes/scalable_sprite.tscn" id="3_ewb5c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1aey"]
+size = Vector2(64, 23)
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_7pk41")
+bullet_data = ExtResource("2_4btr8")
+max_lifetime = 30.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_h1aey")
+
+[node name="ScalableSprite" parent="." instance=ExtResource("3_ewb5c")]
+y_margin = 1.0
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -15.0
+offset_right = 32.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "你好世界"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="ready" from="Label" to="." method="_on_label_resized"]
+[connection signal="resized" from="Label" to="." method="_on_label_resized"]
