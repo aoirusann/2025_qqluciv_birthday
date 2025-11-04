@@ -30,10 +30,6 @@ func adjust_label_rotation() -> void:
 	else:
 		label.rotation = 0
 
-func _process(_delta: float) -> void:
-	adjust_label_rotation()
-	update_by_resource()
-
 ## Update the bullet with the bullet data
 func set_bullet_data(in_bullet_data: BulletData) -> void:
 	bullet_data = in_bullet_data.duplicate()
@@ -58,7 +54,7 @@ func update_by_resource() -> void:
 
 	# Update the label
 	label.text = bullet_data.text
-	label.label_settings = bullet_data.label_setting
+	label.label_settings = bullet_data.label_settings
 	
 	# If Label hasn't been laid out yet, return
 	var label_size: Vector2 = label.size
@@ -98,7 +94,18 @@ func update_by_resource() -> void:
 	# Update the scalable sprite to match the label size
 	scalable_sprite.update_mid_size(label.get_global_rect().size)
 
+func _process(_delta: float) -> void:
+	# Do not work in editor
+	if Engine.is_editor_hint():
+		return
+	adjust_label_rotation()
+	update_by_resource()
+
 func _physics_process(delta: float) -> void:
+	# Do not work in editor
+	if Engine.is_editor_hint():
+		return
+
 	# Update lifetime and check if bullet should be destroyed
 	_current_lifetime += delta
 	if _current_lifetime >= max_lifetime:

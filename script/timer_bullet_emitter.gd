@@ -1,13 +1,13 @@
-@tool
+class_name TimerBulletEmitter
 extends BulletEmitter
 
 @export var emit_interval: float = 1.0  ## Time between bullet emissions in seconds
 @export var emit_offset: float = 0.0  ## Delay before first emission in seconds
 
 func _ready() -> void:
-	# Do not work in editor
-	if Engine.is_editor_hint():
-		return
+	register_timer()
+
+func register_timer() -> void:
 	# Configure the timer
 	var timer: Timer = $Timer
 	if timer:
@@ -20,3 +20,8 @@ func _ready() -> void:
 		emit_bullet()
 		# Start the timer
 		timer.start()
+
+func unregister_timer() -> void:
+	var timer: Timer = $Timer
+	if timer:
+		timer.stop()
