@@ -31,5 +31,38 @@ func emit_bullet() -> void:
 	# Note: to avoid transform problem, must set as the root's child
 	get_tree().root.add_child.call_deferred(bullet)
 	
+	# Adjust bullet position after it's added to the scene tree
+	# Offset the bullet along the emitter's local x-axis by half of the bullet's width
+	_adjust_bullet_position.call_deferred(bullet)
+	
 	# Move to next bullet data (loop)
 	current_index = (current_index + 1) % bullet_data_array.size()
+
+## Adjust bullet position to offset it along emitter's local x-axis
+## by half of the bullet's width
+func _adjust_bullet_position(bullet: Bullet) -> void:
+	if not is_instance_valid(bullet):
+		return
+	
+	# Force update the bullet to ensure label is laid out
+	bullet.update_by_resource()
+	
+	# Get the bullet's label to determine its size
+	var label: Label = bullet.get_node("Label")
+	if not label:
+		return
+	
+	# Get the bullet's width (x-axis length)
+	var bullet_width: float = label.size.x
+	
+	# If the label hasn't been laid out yet, try again next frame
+	if bullet_width == 0:
+		_adjust_bullet_position.call_deferred(bullet)
+		return
+	
+	# Calculate offset: half of bullet's width along emitter's local x-axis (1,0)
+	var local_offset: Vector2 = Vector2.RIGHT * (bullet_width / 2.0)
+	var global_offset: Vector2 = local_offset.rotated(global_rotation)
+	
+	# Apply the offset to bullet's position
+	bullet.global_position += global_offset
