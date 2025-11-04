@@ -10,3 +10,4 @@ enum BulletType {
 @export var bullet_type: BulletType = BulletType.GOSSIP
 @export var speed: float = 200.0
 @export var text: String = "ABCD"
+@export var label_settings: LabelSettings = null

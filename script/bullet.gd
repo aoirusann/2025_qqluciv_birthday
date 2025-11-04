@@ -56,8 +56,9 @@ func update_by_resource() -> void:
 	if not scalable_sprite:
 		return
 
-	# Update the label text
+	# Update the label
 	label.text = bullet_data.text
+	label.label_settings = bullet_data.label_setting
 	
 	# If Label hasn't been laid out yet, return
 	var label_size: Vector2 = label.size
