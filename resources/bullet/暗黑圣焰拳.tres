@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_04skx")
 bullet_type = 0
-speed = 100.0
+speed = 150.0
 text = "暗黑圣焰拳！"
 label_settings = ExtResource("1_e3ioq")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"

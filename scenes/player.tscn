@@ -79,7 +79,6 @@ shape = SubResource("CircleShape2D_qu4a1")
 polygon = PackedVector2Array(-24, -40, -32, -16, -16, 40, -8, 48, 8, 48, 16, 40, 32, -16, 24, -40, 0, -48)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2, 2)
 script = ExtResource("3_ghijl")
 max_zoom = 6.0
 

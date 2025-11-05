@@ -66,6 +66,7 @@ bullet_data_array = Array[ExtResource("2_ntex6")]([SubResource("Resource_ntex6")
 position = Vector2(-26, -37)
 rotation = -3.14159
 emit_interval = 1.5
+emit_offset = 0.127
 bullet_data_array = Array[ExtResource("2_ntex6")]([SubResource("Resource_ngacv"), SubResource("Resource_boo5r"), SubResource("Resource_peqdl")])
 
 [node name="Label" type="Label" parent="."]

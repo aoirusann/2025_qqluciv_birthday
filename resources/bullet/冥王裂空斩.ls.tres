@@ -4,7 +4,7 @@
 
 [resource]
 font = ExtResource("1_0t2rm")
-font_size = 40
+font_size = 25
 outline_size = 3
 outline_color = Color(0.168292, 0.315814, 0.253248, 1)
 shadow_size = 10
