@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="发射器_坦克" instance=ExtResource("1_yqn8g")]
 rotation = -0.383972
-emit_interval = 2.5
+emit_interval = 1.5
 bullet_data_array = Array[ExtResource("2_xlqtf")]([SubResource("Resource_ifhfm"), SubResource("Resource_yqn8g")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]

@@ -22,7 +22,7 @@ label_settings = ExtResource("6_fotae")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
 [node name="发射器_战斗机" instance=ExtResource("1_0dj2u")]
-emit_interval = 3.5
+emit_interval = 2.5
 bullet_data_array = Array[ExtResource("2_fotae")]([SubResource("Resource_0dj2u"), SubResource("Resource_0tosx")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]

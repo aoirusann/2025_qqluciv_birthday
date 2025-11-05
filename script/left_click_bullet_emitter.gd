@@ -2,6 +2,9 @@ class_name LeftClickBulletEmitter
 extends BulletEmitter
 
 @export var player: Player = null
+@export var cooldown: float = 0.5  # 发射冷却时间（秒）
+
+var _last_emit_time: float = -INF  # 上次发射的时间
 
 func _input(event: InputEvent) -> void:
 	# Do not work in editor
@@ -18,6 +21,11 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse_event := event as InputEventMouseButton
 		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
+			# Check cooldown
+			var current_time := Time.get_ticks_msec() / 1000.0
+			if current_time - _last_emit_time < cooldown:
+				return  # Still in cooldown period
+			
 			# Get the mouse click position in global coordinates
 			var click_position := get_global_mouse_position()
 			
@@ -32,3 +40,6 @@ func _input(event: InputEvent) -> void:
 			
 			# Emit the bullet
 			emit_bullet()
+			
+			# Update last emit time
+			_last_emit_time = current_time
