@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://sk0aorwfc6np" path="res://resources/wall_tile_set.tres" id="2_kcbed"]
 [ext_resource type="TileSet" uid="uid://dhkalw206qsg1" path="res://resources/bg_tile_set.tres" id="3_4fp7a"]
 [ext_resource type="PackedScene" uid="uid://cowh51m4cc650" path="res://scenes/能力授予魔法阵/area_ability_granter_goat.tscn" id="3_vte4v"]
-[ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="4_p0l4k"]
+[ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="4_p0l4k"]
 [ext_resource type="PackedScene" uid="uid://cxt5fqapmihcd" path="res://scenes/能力授予魔法阵/area_ability_granter_duck.tscn" id="4_xf7ps"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="5_6xcun"]
 [ext_resource type="PackedScene" uid="uid://8u7jqw7mlppb" path="res://scenes/能力授予魔法阵/area_ability_granter_bear.tscn" id="5_dli65"]

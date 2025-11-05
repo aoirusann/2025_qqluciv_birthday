@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://d0wu23vvojkow" path="res://resources/kenney_minimap-pack.tres" id="2_vr4ss"]
 [ext_resource type="PackedScene" uid="uid://cw5aci7e1mxk1" path="res://scenes/能力授予魔法阵/area_ability_granter.tscn" id="3_4vau0"]
 [ext_resource type="Script" uid="uid://duowwltt6empq" path="res://script/goatbone_darkness.gd" id="4_2eikn"]
-[ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/AreaGoal.tscn" id="5_cyw3x"]
+[ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="5_cyw3x"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="6_d3sb6"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="7_j7bd5"]
 

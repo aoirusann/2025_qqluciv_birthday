@@ -64,6 +64,7 @@ metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 collision_layer = 4
 collision_mask = 35
 script = ExtResource("1_ij6vw")
+SPEED = 400.0
 
 [node name="DuckArea" type="Area2D" parent="."]
 collision_layer = 4
@@ -85,7 +86,7 @@ max_zoom = 6.0
 [node name="GoatboneLight" type="PointLight2D" parent="."]
 visible = false
 position = Vector2(6.67572e-06, 6.67572e-06)
-scale = Vector2(4, 4)
+scale = Vector2(8, 8)
 texture = SubResource("GradientTexture2D_qu4a1")
 script = ExtResource("5_qu4a1")
 
