@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="2025_luciv"
-run/main_scene="uid://b6n521bpst7tl"
+run/main_scene="uid://05sl12phdw53"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://assets/icon.svg"
+
+[global_group]
+
+level=""
+level_manager=""
 
 [input]
 

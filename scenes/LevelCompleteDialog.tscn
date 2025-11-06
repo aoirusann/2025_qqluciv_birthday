@@ -1,7 +1,11 @@
-[gd_scene format=3 uid="uid://boyy54yff4bjs"]
+[gd_scene load_steps=2 format=3 uid="uid://boyy54yff4bjs"]
+
+[ext_resource type="Script" uid="uid://0dyd6iq52fr6" path="res://script/level_complete_dialog.gd" id="1_4lvt2"]
 
 [node name="LevelCompleteDialog" type="CanvasLayer"]
 process_mode = 3
+script = ExtResource("1_4lvt2")
+metadata/_custom_type_script = "uid://0dyd6iq52fr6"
 
 [node name="Panel" type="Panel" parent="."]
 anchors_preset = 8

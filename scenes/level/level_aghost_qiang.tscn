@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=4 uid="uid://l8vf0oja05i3"]
+[gd_scene load_steps=15 format=4 uid="uid://l8vf0oja05i3"]
 
 [ext_resource type="PackedScene" uid="uid://lfn4jn35mb6e" path="res://scenes/parallax_background.tscn" id="1_02ndi"]
+[ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_j5los"]
 [ext_resource type="TileSet" uid="uid://dhkalw206qsg1" path="res://resources/bg_tile_set.tres" id="2_x7fik"]
 [ext_resource type="TileSet" uid="uid://sk0aorwfc6np" path="res://resources/wall_tile_set.tres" id="3_j5los"]
 [ext_resource type="PackedScene" uid="uid://bp1ofj18idk8g" path="res://scenes/goatbone_darkness.tscn" id="4_i5wot"]
@@ -14,7 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="11_vbtt0"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="12_mryq6"]
 
-[node name="LevelBear" type="Node2D"]
+[node name="LevelQiang" type="Node2D" groups=["level"]]
+script = ExtResource("1_j5los")
+metadata/_custom_type_script = "uid://cci1pq6xqtqdh"
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("1_02ndi")]
 

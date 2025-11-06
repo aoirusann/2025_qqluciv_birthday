@@ -1,51 +1,61 @@
+class_name LevelManager
 extends Node
 
 # Export variables
-@export var level_complete_dialog: LevelCompleteDialog = null
+@export var level_complete_dialog: PackedScene =  null
 @export var levels: Array[PackedScene] = []
+@export var title_level: PackedScene = null
+@export var gameclear_level: PackedScene = null
 
-# Private backing fields
-var _current_level_index: int = -1
-var _current_level_instance: Node = null
-
-# Current level index property with getter/setter
-@export var current_level_index: int:
-	get:
-		return _current_level_index
-	set(value):
-		# Unload current level if exists
-		if _current_level_instance != null:
-			_current_level_instance.queue_free()
-			_current_level_instance = null
-		
-		# Validate new index
-		if value < -1 or value >= levels.size():
-			push_warning("LevelManager: Invalid level index " + str(value))
-			return
-		
-		# Update index
-		_current_level_index = value
-		
-		# Load new level if index is valid
-		if _current_level_index >= 0 and _current_level_index < levels.size():
-			# Instantiate level
-			_current_level_instance = levels[_current_level_index].instantiate()
-			# Connect level completed signal to level complete dialog
-			if level_complete_dialog:
-				_current_level_instance.level_completed.connect(level_complete_dialog.show_dialog)
-			# Add level to scene
-			add_child(_current_level_instance)
+var current_level_instance: Node = null
+var current_level_index: int = -1
 
 func _ready():
-	# Trigger loading current level
-	current_level_index = _current_level_index
-
-# Load next level method
-func load_next_level():
-	if _current_level_index == -1:
-		# No level loaded, load first level
+	if title_level != null:
+		current_level_index = -1
+		current_level_instance = title_level.instantiate()
+		current_level_instance.level_completed.connect(load_next_level)
+		add_child(current_level_instance)
+	else:
 		current_level_index = 0
-	elif _current_level_index + 1 < levels.size():
-		# Load next level
-		current_level_index = _current_level_index + 1
-	# If no more levels, do nothing (all levels completed)
+		load_level(current_level_index)
+
+func load_level(value: int):
+	# Validate new index
+	if value < -1 or value >= levels.size():
+		push_warning("LevelManager: Invalid level index " + str(value))
+		return
+
+	# Unload current level if exists
+	if current_level_instance != null:
+		current_level_instance.queue_free()
+		current_level_instance = null
+	
+	# Update index
+	current_level_index = value
+	
+	# Load new level if index is valid
+	if current_level_index >= 0 and current_level_index < levels.size():
+		# Instantiate level
+		current_level_instance = levels[current_level_index].instantiate()
+		# Add level to scene
+		add_child(current_level_instance)
+
+func call_level_complete_dialog():
+	var dialog: LevelCompleteDialog = level_complete_dialog.instantiate()
+	add_child(dialog)
+	dialog.show_dialog()
+	dialog.yes_pressed.connect(load_next_level)
+
+func load_next_level():
+	current_level_index += 1
+	if current_level_index < levels.size():
+		load_level(current_level_index)
+	else:
+		if current_level_instance != null:
+			current_level_instance.queue_free()
+			current_level_instance = null
+		if gameclear_level != null:
+			current_level_instance = gameclear_level.instantiate()
+			add_child(current_level_instance)
+		
