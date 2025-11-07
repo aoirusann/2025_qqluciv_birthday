@@ -1,13 +1,16 @@
-[gd_scene load_steps=13 format=4 uid="uid://cqi3unx35vqu6"]
+[gd_scene load_steps=16 format=4 uid="uid://cqi3unx35vqu6"]
 
 [ext_resource type="PackedScene" uid="uid://lfn4jn35mb6e" path="res://scenes/parallax_background.tscn" id="1_62g3g"]
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_t8pid"]
 [ext_resource type="TileSet" uid="uid://dhkalw206qsg1" path="res://resources/bg_tile_set.tres" id="2_7dqaf"]
 [ext_resource type="TileSet" uid="uid://sk0aorwfc6np" path="res://resources/wall_tile_set.tres" id="3_ca0mp"]
+[ext_resource type="Texture2D" uid="uid://urgv5jhfuac7" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/keyboard_space_outline.png" id="5_7t7k2"]
 [ext_resource type="PackedScene" uid="uid://bp1ofj18idk8g" path="res://scenes/goatbone_darkness.tscn" id="5_t8pid"]
 [ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="6_62g3g"]
+[ext_resource type="Texture2D" uid="uid://bmiwyp2ybca81" path="res://assets/ishi_stone.png" id="6_ivg4e"]
 [ext_resource type="PackedScene" uid="uid://c2uec0jfjyugy" path="res://scenes/言弹发射器/timer_bullet_emitter_军舰.tscn" id="7_7dqaf"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="7_43dmi"]
+[ext_resource type="Texture2D" uid="uid://c0f3nqyrb8cjd" path="res://assets/tile_sprites/kenney_cursor-pack_PNG/arrow_e.png" id="7_f7tho"]
 [ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="7_hp2m8"]
 [ext_resource type="PackedScene" uid="uid://cxt5fqapmihcd" path="res://scenes/能力授予魔法阵/area_ability_granter_duck.tscn" id="8_ca0mp"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="8_ivg4e"]
@@ -30,6 +33,30 @@ tile_set = ExtResource("3_ca0mp")
 
 [node name="GroundDecorator" type="TileMapLayer" parent="."]
 tile_set = ExtResource("3_ca0mp")
+
+[node name="UIHint" type="Node" parent="."]
+
+[node name="Node2D" type="Node2D" parent="UIHint"]
+position = Vector2(738, -347)
+scale = Vector2(0.4, 0.4)
+metadata/_edit_group_ = true
+
+[node name="KeyboardSpaceOutline" type="Sprite2D" parent="UIHint/Node2D"]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_7t7k2")
+
+[node name="Sprite2D" type="Sprite2D" parent="UIHint"]
+modulate = Color(1, 1, 1, 0.301961)
+position = Vector2(237, 801)
+scale = Vector2(0.415, 0.415)
+texture = ExtResource("6_ivg4e")
+
+[node name="ArrowE" type="Sprite2D" parent="UIHint"]
+modulate = Color(1, 1, 1, 0.376471)
+position = Vector2(173, 638)
+rotation = 1.15541
+scale = Vector2(1.24392, 1)
+texture = ExtResource("7_f7tho")
 
 [node name="GoatboneDarkness" parent="." instance=ExtResource("5_t8pid")]
 

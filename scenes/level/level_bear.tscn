@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=4 uid="uid://1v82vwyi6v0n"]
+[gd_scene load_steps=15 format=4 uid="uid://1v82vwyi6v0n"]
 
 [ext_resource type="PackedScene" uid="uid://lfn4jn35mb6e" path="res://scenes/parallax_background.tscn" id="1_cgbly"]
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_vfi3k"]
 [ext_resource type="TileSet" uid="uid://dhkalw206qsg1" path="res://resources/bg_tile_set.tres" id="2_h0mnc"]
 [ext_resource type="TileSet" uid="uid://sk0aorwfc6np" path="res://resources/wall_tile_set.tres" id="3_vfi3k"]
 [ext_resource type="PackedScene" uid="uid://bp1ofj18idk8g" path="res://scenes/goatbone_darkness.tscn" id="4_35mst"]
+[ext_resource type="Texture2D" uid="uid://4p5dafwnvqhb" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/mouse_left_outline.png" id="5_35mst"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="5_43uur"]
 [ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="6_0kt8e"]
 [ext_resource type="PackedScene" uid="uid://8u7jqw7mlppb" path="res://scenes/能力授予魔法阵/area_ability_granter_bear.tscn" id="6_h0mnc"]
@@ -30,7 +31,19 @@ tile_map_data = PackedByteArray("AAAHAAgAAAAHABQAAAAHAAcAAAAHABIAAAAGAAgAAAAHABQ
 tile_set = ExtResource("3_vfi3k")
 
 [node name="GroundDecorator" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAACABwAAAATABcAAAA=")
 tile_set = ExtResource("3_vfi3k")
+
+[node name="UIHint" type="Node" parent="."]
+
+[node name="Node2D" type="Node2D" parent="UIHint"]
+position = Vector2(297, -29)
+scale = Vector2(0.773972, 0.839455)
+metadata/_edit_group_ = true
+
+[node name="MouseLeftOutline" type="Sprite2D" parent="UIHint/Node2D"]
+position = Vector2(-74.9381, 109.595)
+texture = ExtResource("5_35mst")
 
 [node name="GoatboneDarkness" parent="." instance=ExtResource("4_35mst")]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://b6n521bpst7tl"]
+[gd_scene load_steps=14 format=4 uid="uid://b6n521bpst7tl"]
 
 [ext_resource type="PackedScene" uid="uid://lfn4jn35mb6e" path="res://scenes/parallax_background.tscn" id="1_k3c40"]
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_rqjly"]
@@ -7,8 +7,12 @@
 [ext_resource type="Script" uid="uid://b4eusf507pmu4" path="res://script/SwitchableWall.gd" id="4_sna8r"]
 [ext_resource type="PackedScene" uid="uid://bp1ofj18idk8g" path="res://scenes/goatbone_darkness.tscn" id="4_v3s5y"]
 [ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="5_rqjly"]
+[ext_resource type="Texture2D" uid="uid://bab1e4ge4qvtm" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/keyboard_s_outline.png" id="5_y7g2b"]
+[ext_resource type="Texture2D" uid="uid://bbxhtb2onkpiu" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/keyboard_d_outline.png" id="6_1iwof"]
+[ext_resource type="Texture2D" uid="uid://dtk1st7jiwu7b" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/keyboard_a_outline.png" id="7_k06mr"]
 [ext_resource type="PackedScene" uid="uid://cowh51m4cc650" path="res://scenes/能力授予魔法阵/area_ability_granter_goat.tscn" id="7_v3s5y"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="8_v3s5y"]
+[ext_resource type="Texture2D" uid="uid://boyskurs844gg" path="res://assets/tile_sprites/kenney_input-prompts_1.4_KeyMouse_Double/keyboard_w_outline.png" id="8_ypkgh"]
 
 [node name="LevelGoat" type="Node2D" groups=["level"]]
 script = ExtResource("1_rqjly")
@@ -28,6 +32,28 @@ tile_set = ExtResource("3_sna8r")
 [node name="GroundDecorator" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAYAA0AAAASABcAAAAYABAAAAATABcAAAAYAD4AAAATABgAAABFADoAAAASABcAAABKAD4AAAATABgAAABzADsAAAASABcAAABXAC0AAAASABcAAAAkAC4AAAARABgAAAA3ABkAAAARABcAAAA/AAkAAAASABgAAAAXANr/AAATABgAAAAsANr/AAATABgAAAAmAN7/AAATABcAAAAlAAkAAAAZABgAAABxABkAAAASABgAAABWAP//AAASABcAAABFAP//AAASABcAAABpANv/AAAYABgAAABFABAAAAATABkAAABWABAAAAATABkAAABbAAkAAAATABgAAAD0/xAAAAAYABgAAAA=")
 tile_set = ExtResource("3_sna8r")
+
+[node name="UIHint" type="Node" parent="."]
+
+[node name="Node2D" type="Node2D" parent="UIHint"]
+position = Vector2(16, 168)
+scale = Vector2(0.4, 0.4)
+metadata/_edit_group_ = true
+
+[node name="KeyboardSOutline" type="Sprite2D" parent="UIHint/Node2D"]
+texture = ExtResource("5_y7g2b")
+
+[node name="KeyboardDOutline" type="Sprite2D" parent="UIHint/Node2D"]
+position = Vector2(112, 0)
+texture = ExtResource("6_1iwof")
+
+[node name="KeyboardAOutline" type="Sprite2D" parent="UIHint/Node2D"]
+position = Vector2(-112, 0)
+texture = ExtResource("7_k06mr")
+
+[node name="KeyboardWOutline" type="Sprite2D" parent="UIHint/Node2D"]
+position = Vector2(0, -104)
+texture = ExtResource("8_ypkgh")
 
 [node name="SwitchableWall" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD1/xkAAAADAAsAAAD1/xgAAAADAAoAAAD1/xcAAAADAAoAAAD1/xYAAAADAAoAAAD1/xUAAAADAAoAAAD1/xQAAAADAAoAAAD1/xMAAAADAAoAAAD1/xIAAAADAAoAAAD1/xEAAAADAAoAAAD1/xAAAAADAAoAAAD1/w8AAAADAAoAAAD1/w4AAAADAAoAAAD1/w0AAAADAAoAAAD1/wwAAAADAAoAAAD1/wsAAAADAAoAAAD1/woAAAADAAoAAAD1/wkAAAADAAoAAAD1/wgAAAADAAoAAAD1/wcAAAADAAoAAAD1/wYAAAADAAkAAABNAN3/AAADAAsAAABNANz/AAADAAoAAABNANv/AAADAAoAAABNANr/AAADAAoAAABNANn/AAADAAoAAABNANj/AAADAAoAAABNANf/AAADAAkAAAA=")
