@@ -174,3 +174,9 @@ func decrease_health() -> void:
 		global_position = initial_position # recover position
 		health_is_zero.emit() # send signal
 		print("玩家生命值归零") # debug info
+		get_tree().call_group("stone", "reset_to_initial")
+		print("所有石头归位")
+
+func reset_to_initial_position():
+	global_position = initial_position
+	print("Reset player to initial position")
