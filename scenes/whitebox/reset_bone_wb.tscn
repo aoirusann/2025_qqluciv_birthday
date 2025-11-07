@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://b57xm3pqjjt87"]
+
+[ext_resource type="PackedScene" uid="uid://diihvyxxtgiaj" path="res://scenes/stone.tscn" id="1_d2d1e"]
+[ext_resource type="PackedScene" uid="uid://tu4pwoaeq4ma" path="res://scenes/Player.tscn" id="2_xwyxx"]
+[ext_resource type="Script" uid="uid://dcga4eib0kcd6" path="res://script/player_initializer.gd" id="3_mbbjh"]
+[ext_resource type="PackedScene" uid="uid://cgo3i667lcisp" path="res://scenes/言弹发射器/timer_bullet_emitter_战斗机.tscn" id="4_m6xne"]
+
+[node name="ResetBoneWb" type="Node2D"]
+
+[node name="Stone" parent="." instance=ExtResource("1_d2d1e")]
+position = Vector2(359, -118)
+
+[node name="Player" parent="." instance=ExtResource("2_xwyxx")]
+
+[node name="PlayerInitializer" type="Node" parent="."]
+script = ExtResource("3_mbbjh")
+abilities_to_grant = Array[int]([0, 1, 2, 3, 4])
+
+[node name="发射器_战斗机" parent="." instance=ExtResource("4_m6xne")]
+position = Vector2(-412, 213)

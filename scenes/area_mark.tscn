@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://bd46ocynw5ooo"]
+
+[ext_resource type="Script" uid="uid://cuta3w8wr3nrj" path="res://script/area2d_goal.gd" id="1_jbdlu"]
+[ext_resource type="PackedScene" uid="uid://bwae6b2kdfjgk" path="res://scenes/旋转魔法阵.tscn" id="2_dq33x"]
+[ext_resource type="PackedScene" uid="uid://bbnwjamntui4" path="res://scenes/法阵里上下漂浮的东西.tscn" id="3_p8xvg"]
+[ext_resource type="Texture2D" uid="uid://bbsdy5oc7bpv0" path="res://assets/bread.png" id="4_tsleu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5swf"]
+radius = 46.57
+
+[node name="AreaGoal" type="Area2D"]
+collision_mask = 7
+script = ExtResource("1_jbdlu")
+metadata/_custom_type_script = "uid://cuta3w8wr3nrj"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_y5swf")
+
+[node name="Node2D" parent="." instance=ExtResource("2_dq33x")]
+
+[node name="Sprite2D" parent="Node2D" index="0"]
+modulate = Color(0.8, 0.488, 0.488, 1)
+
+[node name="Sprite2D" parent="." instance=ExtResource("3_p8xvg")]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("4_tsleu")
+
+[editable path="Node2D"]

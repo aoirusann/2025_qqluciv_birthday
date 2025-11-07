@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbyv4w2vur674"]
+
+[ext_resource type="Script" uid="uid://crwnicci8x7o5" path="res://script/area2d_for_player.gd" id="1_agf42"]
+[ext_resource type="PackedScene" uid="uid://bwae6b2kdfjgk" path="res://scenes/旋转魔法阵.tscn" id="2_agf42"]
+[ext_resource type="Texture2D" uid="uid://bvhq4i1wejofb" path="res://assets/mahoujin3.png" id="3_agf42"]
+[ext_resource type="PackedScene" uid="uid://bbnwjamntui4" path="res://scenes/法阵里上下漂浮的东西.tscn" id="3_wjt31"]
+[ext_resource type="Texture2D" uid="uid://bbsdy5oc7bpv0" path="res://assets/bread.png" id="4_h2hwh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5swf"]
+radius = 46.57
+
+[node name="胜点" type="Area2D"]
+collision_mask = 7
+script = ExtResource("1_agf42")
+metadata/_custom_type_script = "uid://crwnicci8x7o5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_y5swf")
+
+[node name="Node2D" parent="." instance=ExtResource("2_agf42")]
+
+[node name="Sprite2D" parent="Node2D" index="0"]
+modulate = Color(1, 1, 1, 1)
+texture = ExtResource("3_agf42")
+
+[node name="Sprite2D" parent="." instance=ExtResource("3_wjt31")]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("4_h2hwh")
+
+[editable path="Node2D"]

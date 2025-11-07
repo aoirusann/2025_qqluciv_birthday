@@ -7,5 +7,9 @@ func _ready() -> void:
 
 func _on_player_entered(_player: Player) -> void:
 	print("Area2D_Goal: player entered")
-	var level_manager = get_tree().get_nodes_in_group("level_manager")[0] as LevelManager
-	level_manager.call_level_complete_dialog()
+	var level_managers = get_tree().get_nodes_in_group("level_manager")
+	if level_managers.size() < 1:
+		return
+	var level_manager = level_managers[0] as LevelManager
+	if level_manager:
+		level_manager.call_level_complete_dialog()
