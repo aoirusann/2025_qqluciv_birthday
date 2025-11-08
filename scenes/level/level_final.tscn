@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://1dkmpc3bqhtx"]
+[gd_scene load_steps=28 format=4 uid="uid://1dkmpc3bqhtx"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_tj1bc"]
 [ext_resource type="PackedScene" uid="uid://lfn4jn35mb6e" path="res://scenes/parallax_background.tscn" id="2_y0xdp"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c0f3nqyrb8cjd" path="res://assets/tile_sprites/kenney_cursor-pack_PNG/arrow_e.png" id="5_c4wbf"]
 [ext_resource type="PackedScene" uid="uid://bp1ofj18idk8g" path="res://scenes/goatbone_darkness.tscn" id="5_vdqrm"]
 [ext_resource type="PackedScene" uid="uid://8gpfr7r1fdqe" path="res://scenes/area_goal.tscn" id="6_2pjpn"]
+[ext_resource type="Texture2D" uid="uid://nm2278ffkjyh" path="res://assets/tile_sprites/kenney_cursor-pack_PNG/pointer_scifi_b.png" id="6_xluqk"]
 [ext_resource type="Texture2D" uid="uid://bju6k8052h0fk" path="res://assets/butterfly/red.png" id="7_mc6nv"]
 [ext_resource type="PackedScene" uid="uid://cbyv4w2vur674" path="res://scenes/胜点.tscn" id="10_8ubrs"]
 [ext_resource type="Texture2D" uid="uid://fg8l4gbtm7eg" path="res://assets/mahoujin3.white.png" id="10_c4wbf"]
@@ -66,6 +67,13 @@ position = Vector2(0, -170)
 rotation = -7.85397
 texture = ExtResource("5_c4wbf")
 
+[node name="PointerScifiB" type="Sprite2D" parent="UIHint/Node2D"]
+modulate = Color(1, 0.03, 0.03, 1)
+position = Vector2(0, 154)
+rotation = -2.35619
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("6_xluqk")
+
 [node name="GoatboneDarkness" parent="." instance=ExtResource("5_vdqrm")]
 
 [node name="AreaGoal" parent="." instance=ExtResource("6_2pjpn")]
@@ -115,7 +123,7 @@ texture = ExtResource("10_c4wbf")
 texture = ExtResource("10_nfim3")
 
 [node name="白色墙" type="TileMapLayer" parent="胜点机制"]
-position = Vector2(1835, 2)
+position = Vector2(1835, 100)
 scale = Vector2(0.48, 0.48)
 tile_map_data = PackedByteArray("AAAb/w4AAAAFAAgAAAAa/w4AAAAEAAgAAAAZ/w4AAAAEAAgAAAAY/w4AAAAEAAgAAAAX/w4AAAAEAAgAAAAW/w4AAAAEAAgAAAAV/w4AAAAEAAgAAAAU/w4AAAAEAAgAAAAT/w4AAAAEAAgAAAAS/w4AAAAEAAgAAAAR/w4AAAAEAAgAAAAQ/w4AAAAEAAgAAAAP/w4AAAAEAAgAAAAO/w4AAAAEAAgAAAAN/w4AAAAEAAgAAAAM/w4AAAAEAAgAAAAL/w4AAAAEAAgAAAAK/w4AAAAEAAgAAAAJ/w4AAAAEAAgAAAAI/w4AAAAEAAgAAAAH/w4AAAAEAAgAAAAG/w4AAAADAAgAAAAb/xAAAAAFAAgAAAAa/xAAAAAEAAgAAAAZ/xAAAAAEAAgAAAAY/xAAAAAEAAgAAAAX/xAAAAAEAAgAAAAW/xAAAAAEAAgAAAAV/xAAAAAEAAgAAAAU/xAAAAAEAAgAAAAT/xAAAAAEAAgAAAAS/xAAAAAEAAgAAAAR/xAAAAAEAAgAAAAQ/xAAAAAEAAgAAAAP/xAAAAAEAAgAAAAO/xAAAAAEAAgAAAAN/xAAAAAEAAgAAAAM/xAAAAAEAAgAAAAL/xAAAAAEAAgAAAAK/xAAAAAEAAgAAAAJ/xAAAAAEAAgAAAAI/xAAAAAEAAgAAAAH/xAAAAAEAAgAAAAG/xAAAAADAAgAAAA=")
 tile_set = ExtResource("4_l5kjr")
@@ -138,7 +146,7 @@ texture = ExtResource("13_c4wbf")
 
 [node name="紫色墙" type="TileMapLayer" parent="胜点机制"]
 modulate = Color(0.592157, 0.439216, 0.803922, 1)
-position = Vector2(1835, 2)
+position = Vector2(1835, 100)
 scale = Vector2(0.48, 0.48)
 tile_map_data = PackedByteArray("AAAb/xYAAAAFAAgAAAAa/xYAAAAEAAgAAAAZ/xYAAAAEAAgAAAAY/xYAAAAEAAgAAAAX/xYAAAAEAAgAAAAW/xYAAAAEAAgAAAAV/xYAAAAEAAgAAAAU/xYAAAAEAAgAAAAT/xYAAAAEAAgAAAAS/xYAAAAEAAgAAAAR/xYAAAAEAAgAAAAQ/xYAAAAEAAgAAAAP/xYAAAAEAAgAAAAO/xYAAAAEAAgAAAAN/xYAAAAEAAgAAAAM/xYAAAAEAAgAAAAL/xYAAAAEAAgAAAAK/xYAAAAEAAgAAAAJ/xYAAAAEAAgAAAAI/xYAAAAEAAgAAAAH/xYAAAAEAAgAAAAG/xYAAAADAAgAAAAb/xgAAAAFAAgAAAAa/xgAAAAEAAgAAAAZ/xgAAAAEAAgAAAAY/xgAAAAEAAgAAAAX/xgAAAAEAAgAAAAW/xgAAAAEAAgAAAAV/xgAAAAEAAgAAAAU/xgAAAAEAAgAAAAT/xgAAAAEAAgAAAAS/xgAAAAEAAgAAAAR/xgAAAAEAAgAAAAQ/xgAAAAEAAgAAAAP/xgAAAAEAAgAAAAO/xgAAAAEAAgAAAAN/xgAAAAEAAgAAAAM/xgAAAAEAAgAAAAL/xgAAAAEAAgAAAAK/xgAAAAEAAgAAAAJ/xgAAAAEAAgAAAAI/xgAAAAEAAgAAAAH/xgAAAAEAAgAAAAG/xgAAAADAAgAAAA=")
 tile_set = ExtResource("4_l5kjr")
@@ -146,7 +154,6 @@ script = ExtResource("12_tj1bc")
 
 [node name="Lock2" type="Sprite2D" parent="胜点机制/紫色墙"]
 position = Vector2(-4056.25, 372.917)
-scale = Vector2(1, 1)
 texture = ExtResource("14_ysbbo")
 
 [node name="蓝色胜点" parent="胜点机制" instance=ExtResource("10_8ubrs")]
@@ -162,7 +169,7 @@ texture = ExtResource("15_ysbbo")
 
 [node name="蓝色墙" type="TileMapLayer" parent="胜点机制"]
 modulate = Color(0.105882, 0.498039, 0.854902, 1)
-position = Vector2(1835, 2)
+position = Vector2(1835, 100)
 scale = Vector2(0.48, 0.48)
 tile_map_data = PackedByteArray("AAAb/yAAAAAFAAgAAAAa/yAAAAAEAAgAAAAZ/yAAAAAEAAgAAAAY/yAAAAAEAAgAAAAX/yAAAAAEAAgAAAAW/yAAAAAEAAgAAAAV/yAAAAAEAAgAAAAU/yAAAAAEAAgAAAAT/yAAAAAEAAgAAAAS/yAAAAAEAAgAAAAR/yAAAAAEAAgAAAAQ/yAAAAAEAAgAAAAP/yAAAAAEAAgAAAAO/yAAAAAEAAgAAAAN/yAAAAAEAAgAAAAM/yAAAAAEAAgAAAAL/yAAAAAEAAgAAAAK/yAAAAAEAAgAAAAJ/yAAAAAEAAgAAAAI/yAAAAAEAAgAAAAH/yAAAAAEAAgAAAAG/yAAAAADAAgAAAAb/yIAAAAFAAgAAAAa/yIAAAAEAAgAAAAZ/yIAAAAEAAgAAAAY/yIAAAAEAAgAAAAX/yIAAAAEAAgAAAAW/yIAAAAEAAgAAAAV/yIAAAAEAAgAAAAU/yIAAAAEAAgAAAAT/yIAAAAEAAgAAAAS/yIAAAAEAAgAAAAR/yIAAAAEAAgAAAAQ/yIAAAAEAAgAAAAP/yIAAAAEAAgAAAAO/yIAAAAEAAgAAAAN/yIAAAAEAAgAAAAM/yIAAAAEAAgAAAAL/yIAAAAEAAgAAAAK/yIAAAAEAAgAAAAJ/yIAAAAEAAgAAAAI/yIAAAAEAAgAAAAH/yIAAAAEAAgAAAAG/yIAAAADAAgAAAA=")
 tile_set = ExtResource("4_l5kjr")
@@ -170,7 +177,6 @@ script = ExtResource("12_tj1bc")
 
 [node name="Lock3" type="Sprite2D" parent="胜点机制/蓝色墙"]
 position = Vector2(-4058.33, 533.333)
-scale = Vector2(1, 1)
 texture = ExtResource("14_ysbbo")
 
 [node name="发射器" type="Node" parent="."]

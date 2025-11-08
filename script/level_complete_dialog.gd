@@ -6,7 +6,7 @@ signal yes_pressed
 
 func _ready():
 	# connect signals
-	$Panel/VBoxContainer/YesButton.pressed.connect(_on_yes_button_pressed)
+	$Panel/YesButton.pressed.connect(_on_yes_button_pressed)
 
 func _on_yes_button_pressed():
 	# resume game

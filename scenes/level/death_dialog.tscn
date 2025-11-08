@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://42jft7iwdbse"]
+
+[ext_resource type="Script" uid="uid://0dyd6iq52fr6" path="res://script/level_complete_dialog.gd" id="1_b8ec3"]
+[ext_resource type="Texture2D" uid="uid://dlahya8dj8unh" path="res://assets/tile_sprites/kenney_ui-pack-adventure_Vector/button_brown.svg" id="2_ekmqi"]
+[ext_resource type="FontFile" uid="uid://b05112op238al" path="res://assets/font/MaoKenShiJinHei-2.ttf" id="3_h4kgi"]
+[ext_resource type="Texture2D" uid="uid://bwb0wbydsuf38" path="res://assets/tile_sprites/kenney_ui-pack-adventure_Vector/panel_brown.svg" id="4_nqgyv"]
+[ext_resource type="Texture2D" uid="uid://dlyu1ekqq3ft8" path="res://assets/BG/鼠了喵.png" id="6_b8ec3"]
+[ext_resource type="Texture2D" uid="uid://doqjst71f8t4s" path="res://assets/neko2.png" id="6_xlyfk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_guqiw"]
+font = ExtResource("3_h4kgi")
+font_size = 90
+font_color = Color(0.725361, 0.511977, 0, 1)
+
+[node name="DeathDialog" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_b8ec3")
+metadata/_custom_type_script = "uid://0dyd6iq52fr6"
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -96.0
+offset_right = 192.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -356.0
+offset_top = -184.0
+offset_right = 367.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ekmqi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 2
+offset_left = 39.0
+offset_top = -12.0
+offset_right = 489.0
+offset_bottom = 109.0
+text = "鼠了喵💦"
+label_settings = SubResource("LabelSettings_guqiw")
+
+[node name="TextureRect2" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 124.0
+offset_right = 288.0
+offset_bottom = 188.0
+texture = ExtResource("4_nqgyv")
+expand_mode = 1
+
+[node name="YesButton" type="Button" parent="Panel"]
+layout_mode = 2
+offset_left = 148.0
+offset_top = 132.0
+offset_right = 276.0
+offset_bottom = 181.0
+theme_override_colors/font_hover_color = Color(1, 0.767689, 0.351424, 1)
+theme_override_colors/font_color = Color(0.72549, 0.513726, 0, 1)
+theme_override_colors/font_focus_color = Color(0.470949, 0.328247, 1.92523e-07, 1)
+theme_override_colors/font_pressed_color = Color(0.372645, 0.256615, 2.40654e-07, 1)
+theme_override_fonts/font = ExtResource("3_h4kgi")
+theme_override_font_sizes/font_size = 30
+text = "重来！"
+flat = true
+
+[node name="TextureRect4" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = -214.0
+offset_top = 242.0
+offset_right = 48.0
+offset_bottom = 491.0
+rotation = -1.0472
+texture = ExtResource("6_xlyfk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="鼠了喵" type="Sprite2D" parent="Panel"]
+position = Vector2(375, 95)
+scale = Vector2(0.229601, 0.202797)
+texture = ExtResource("6_b8ec3")
+region_enabled = true
+region_rect = Rect2(0, 0, 1035, 1121)

@@ -7,12 +7,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1aey"]
 size = Vector2(64, 23)
 
-[node name="Bullet" type="CharacterBody2D"]
+[node name="Bullet" type="CharacterBody2D" groups=["bullet"]]
 collision_layer = 8
 collision_mask = 7
 script = ExtResource("1_mkf8s")
 bullet_data = ExtResource("2_l5glv")
-max_lifetime = 30.0
+max_lifetime = 15.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_h1aey")

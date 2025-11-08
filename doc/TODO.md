@@ -177,6 +177,10 @@
 * [x] 最终关卡制作
 	* 用童景的蝴蝶做胜点
 * [x] UI指引
-* [ ] 关卡通关画面
-* [ ] 封面
-* [ ] 最终通关画面
+* [x] 关卡通关画面
+* [x] 封面
+* [x] 最终通关画面
+* [x] 导出
+* [ ] 修正html下无法显示emoji的问题
+	* https://github.com/godotengine/godot/issues/84590
+	* 似乎是因为无法加载system font

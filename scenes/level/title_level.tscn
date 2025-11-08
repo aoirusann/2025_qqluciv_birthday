@@ -1,16 +1,47 @@
-[gd_scene load_steps=2 format=3 uid="uid://dbt7odoyg4nt1"]
+[gd_scene load_steps=6 format=3 uid="uid://dbt7odoyg4nt1"]
 
 [ext_resource type="Script" uid="uid://cci1pq6xqtqdh" path="res://script/level.gd" id="1_34s0q"]
+[ext_resource type="Texture2D" uid="uid://qhg5x4qi2wgk" path="res://assets/BG/title.png" id="2_6spwj"]
+[ext_resource type="Texture2D" uid="uid://bgfk0fqwifobg" path="res://assets/ui/banner13.png" id="3_l23gs"]
+[ext_resource type="FontFile" uid="uid://b05112op238al" path="res://assets/font/MaoKenShiJinHei-2.ttf" id="4_r0ara"]
+[ext_resource type="Texture2D" uid="uid://c108cvonn10kt" path="res://assets/qqluciv/idle.png" id="5_r0ara"]
 
 [node name="TitleLevel" type="Node2D"]
 script = ExtResource("1_34s0q")
 metadata/_custom_type_script = "uid://cci1pq6xqtqdh"
 
-[node name="Button" type="Button" parent="."]
-offset_left = 297.0
-offset_top = 164.0
-offset_right = 343.0
-offset_bottom = 195.0
-text = "Start"
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_6spwj")
 
-[connection signal="pressed" from="Button" to="." method="on_level_completed"]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect2" type="TextureRect" parent="Control"]
+offset_left = 454.0
+offset_top = 415.0
+offset_right = 666.0
+offset_bottom = 488.0
+texture = ExtResource("3_l23gs")
+
+[node name="Button" type="Button" parent="Control"]
+offset_left = 467.0
+offset_top = 418.0
+offset_right = 670.0
+offset_bottom = 479.0
+theme_override_colors/font_color = Color(0.91, 0.91, 0.91, 1)
+theme_override_fonts/font = ExtResource("4_r0ara")
+theme_override_font_sizes/font_size = 39
+text = "开始冒险！"
+flat = true
+
+[node name="Idle" type="Sprite2D" parent="."]
+position = Vector2(391, 447)
+scale = Vector2(0.275391, 0.255859)
+texture = ExtResource("5_r0ara")
+
+[connection signal="pressed" from="Control/Button" to="." method="on_level_completed"]

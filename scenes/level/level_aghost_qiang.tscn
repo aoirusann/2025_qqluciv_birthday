@@ -26,6 +26,21 @@ font_size = 40
 [sub_resource type="LabelSettings" id="LabelSettings_i5wot"]
 font = ExtResource("5_i5wot")
 
+[sub_resource type="Animation" id="Animation_uc5y5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.405, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_sgynd"]
 resource_name = "new_animation"
 loop_mode = 1
@@ -42,7 +57,13 @@ tracks/0/keys = {
 "values": [Vector2(1, 1), Vector2(0.4, 1), Vector2(1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_uc5y5"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1511u"]
+_data = {
+&"RESET": SubResource("Animation_uc5y5"),
+&"new_animation": SubResource("Animation_sgynd")
+}
+
+[sub_resource type="Animation" id="Animation_yjhf4"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -54,13 +75,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.405, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1511u"]
-_data = {
-&"RESET": SubResource("Animation_uc5y5"),
-&"new_animation": SubResource("Animation_sgynd")
+"values": [Vector2(1, 0.385)]
 }
 
 [sub_resource type="Animation" id="Animation_1511u"]
@@ -77,21 +92,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0.9, 0.9), Vector2(0.9, 0.35), Vector2(0.9, 0.9)]
-}
-
-[sub_resource type="Animation" id="Animation_yjhf4"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 0.385)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iq5hb"]
@@ -128,6 +128,7 @@ offset_right = 40.0
 offset_bottom = 16.0
 
 [node name="Label" type="Label" parent="UIHint/Control"]
+layout_mode = 0
 offset_left = -72.0
 offset_top = -180.0
 offset_right = 112.0
@@ -136,6 +137,7 @@ text = "☆无敌☆"
 label_settings = SubResource("LabelSettings_c850l")
 
 [node name="Label2" type="Label" parent="UIHint/Control"]
+layout_mode = 0
 offset_left = -18.0
 offset_top = -133.0
 offset_right = 166.0

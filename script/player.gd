@@ -51,6 +51,7 @@ var abilities_status: Dictionary = {
 @onready var initial_position: Vector2 = global_position
 @onready var initial_scale: Vector2 = scale
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var death_dialog: PackedScene = preload("res://scenes/level/death_dialog.tscn")
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -170,6 +171,10 @@ func decrease_health() -> void:
 	# 检查health是否归零
 	if health <= 0:
 		# 已归零，触发死亡
+		if death_dialog:
+			var dialog: LevelCompleteDialog = death_dialog.instantiate()
+			get_tree().current_scene.add_child(dialog)
+			dialog.show_dialog()
 		health = MAX_HEALTH # recover health
 		global_position = initial_position # recover position
 		health_is_zero.emit() # send signal

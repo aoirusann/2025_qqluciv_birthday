@@ -42,12 +42,19 @@ func load_level(value: int):
 		add_child(current_level_instance)
 
 func call_level_complete_dialog():
-	var dialog: LevelCompleteDialog = level_complete_dialog.instantiate()
-	add_child(dialog)
-	dialog.show_dialog()
-	dialog.yes_pressed.connect(load_next_level)
+	if current_level_index < levels.size() - 1:
+		var dialog: LevelCompleteDialog = level_complete_dialog.instantiate()
+		add_child(dialog)
+		dialog.show_dialog()
+		dialog.yes_pressed.connect(load_next_level)
+	else:
+		load_next_level()
 
 func load_next_level():
+	var bullets = get_tree().get_nodes_in_group("bullet")
+	for bullet in bullets:
+		bullet.queue_free()
+
 	current_level_index += 1
 	if current_level_index < levels.size():
 		load_level(current_level_index)
