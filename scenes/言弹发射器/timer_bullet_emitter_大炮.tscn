@@ -9,7 +9,7 @@
 script = ExtResource("2_n1sx0")
 bullet_type = 0
 speed = 150.0
-text = "💢💢💢"
+text = "走开走开"
 label_settings = ExtResource("6_a6bj7")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 
@@ -17,7 +17,7 @@ metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 script = ExtResource("2_n1sx0")
 bullet_type = 0
 speed = 150.0
-text = "⁉️‼️⁉️‼️⁉️‼️"
+text = "不准碰人家"
 label_settings = ExtResource("6_a6bj7")
 metadata/_custom_type_script = "uid://e6bqcr3n64vk"
 

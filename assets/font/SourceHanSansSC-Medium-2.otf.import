@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cbimyw2qrsrc3"
-path="res://.godot/imported/01Takibi-ExLight-2.otf-a9bb5e9e8af63bdf03c38fef96f3ba46.fontdata"
+uid="uid://ecao56ox6jod"
+path="res://.godot/imported/SourceHanSansSC-Medium-2.otf-4e42747c6d2cfd002fa07efa2402e64b.fontdata"
 
 [deps]
 
-source_file="res://assets/font/01Takibi-ExLight-2.otf"
-dest_files=["res://.godot/imported/01Takibi-ExLight-2.otf-a9bb5e9e8af63bdf03c38fef96f3ba46.fontdata"]
+source_file="res://assets/font/SourceHanSansSC-Medium-2.otf"
+dest_files=["res://.godot/imported/SourceHanSansSC-Medium-2.otf-4e42747c6d2cfd002fa07efa2402e64b.fontdata"]
 
 [params]
 

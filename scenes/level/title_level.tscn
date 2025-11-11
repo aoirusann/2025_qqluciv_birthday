@@ -22,6 +22,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="TextureRect2" type="TextureRect" parent="Control"]
+layout_mode = 0
 offset_left = 454.0
 offset_top = 415.0
 offset_right = 666.0
@@ -29,6 +30,7 @@ offset_bottom = 488.0
 texture = ExtResource("3_l23gs")
 
 [node name="Button" type="Button" parent="Control"]
+layout_mode = 0
 offset_left = 467.0
 offset_top = 418.0
 offset_right = 670.0

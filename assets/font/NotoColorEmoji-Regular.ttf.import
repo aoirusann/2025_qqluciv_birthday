@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bdd4ywfedg8ce"
-path="res://.godot/imported/03Takibi-Regular-2.otf-ce626aa5c848610cecdd7a5c5382862e.fontdata"
+uid="uid://dks5rbu01yykd"
+path="res://.godot/imported/NotoColorEmoji-Regular.ttf-3577461e3a993fe0291874403bf6cecc.fontdata"
 
 [deps]
 
-source_file="res://assets/font/03Takibi-Regular-2.otf"
-dest_files=["res://.godot/imported/03Takibi-Regular-2.otf-ce626aa5c848610cecdd7a5c5382862e.fontdata"]
+source_file="res://assets/font/NotoColorEmoji-Regular.ttf"
+dest_files=["res://.godot/imported/NotoColorEmoji-Regular.ttf-3577461e3a993fe0291874403bf6cecc.fontdata"]
 
 [params]
 
@@ -26,7 +26,7 @@ subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null
-fallbacks=[]
+fallbacks=[Resource("res://assets/font/SourceHanSansSC-Medium-2.otf")]
 Compress=null
 compress=true
 preload=[]

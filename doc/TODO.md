@@ -181,6 +181,8 @@
 * [x] 封面
 * [x] 最终通关画面
 * [x] 导出
-* [ ] 修正html下无法显示emoji的问题
+* [x] 修正html下无法显示emoji的问题
 	* https://github.com/godotengine/godot/issues/84590
 	* 似乎是因为无法加载system font
+* pc: `E:\code\godot\project\2025_luciv\export\pc\2025_luciv_birthday.exe`
+* web: https://supplient.itch.io/luciv-2025-birthday
